@@ -28,7 +28,7 @@
   <text x="394.0" y="293.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" fill="#9198A1" text-anchor="middle">loop</text>
   <rect x="816" y="92" width="376" height="132" rx="18" fill="#151B23" stroke="#F85149" stroke-width="2"/><rect x="816" y="92" width="376" height="132" rx="18" fill="#F85149" fill-opacity=".12"/>
   <text x="1004.0" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#F85149" text-anchor="middle">Stop</text>
-  <text x="1004.0" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="26" fill="#9198A1" text-anchor="middle">same error 3 times</text>
+  <text x="1004.0" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="26" fill="#9198A1" text-anchor="middle">same error after 3 fixes</text>
   <rect x="816" y="344" width="376" height="132" rx="18" fill="#151B23" stroke="#E8B54A" stroke-width="2"/><rect x="816" y="344" width="376" height="132" rx="18" fill="#E8B54A" fill-opacity=".12"/>
   <text x="1004.0" y="404" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#E8B54A" text-anchor="middle">Ask you</text>
   <text x="1004.0" y="446" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="26" fill="#9198A1" text-anchor="middle">change gate fires</text>

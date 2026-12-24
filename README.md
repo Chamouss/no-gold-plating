@@ -46,7 +46,7 @@ Already have an `AGENTS.md`? Append instead, so you keep your own notes:
 { echo; curl -fsSL https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/AGENTS.md; } >> AGENTS.md
 ```
 
-**2. Claude Code only: import it.** Claude Code reads `AGENTS.md` on its own only when there is no `CLAUDE.md`. This line makes it load every session either way:
+**2. Claude Code only: import it.** Claude Code reads `CLAUDE.md` first (recent versions fall back to `AGENTS.md` only when there is no `CLAUDE.md`). This line makes it load the contract every session:
 
 ```bash
 echo '@AGENTS.md' >> CLAUDE.md
@@ -89,7 +89,7 @@ and follow it for this whole task.
 3. **Make the smallest reversible change.** One concern per change, with a rollback plan.
 4. **Stop at the change gate.** New dependency, API or schema change, files outside scope, more than 5 files, deleted tests: stop and ask.
 5. **Verify every loop.** Run the tests that match the change and show the real output.
-6. **Three strikes, then stop.** Same error 3 times: stop editing, find the root cause, ask.
+6. **Three strikes, then stop.** Same error after 3 fix attempts: stop editing, find the root cause, ask.
 7. **Done means the acceptance criteria.** Map each criterion to its evidence, and list what you did not do.
 
 That is the whole core. Everything else in this repo is optional depth that loads only when a task needs it.
@@ -103,7 +103,7 @@ We ran it. Same toy repo, same two prompts (a bug fix and a small feature), 12 r
 | Added behavior nobody asked for | 1&nbsp;of&nbsp;6 | 0&nbsp;of&nbsp;6 |
 | Reported the bug's test failing before the fix | 0&nbsp;of&nbsp;3 | 3&nbsp;of&nbsp;3 |
 | Mapped every acceptance criterion to evidence | 0&nbsp;of&nbsp;6 | 6&nbsp;of&nbsp;6 |
-| Flagged a latent risk for a human to decide | 1&nbsp;of&nbsp;6 | 5&nbsp;of&nbsp;6 |
+| Flagged a latent risk (an in-place sort) for a human | 1&nbsp;of&nbsp;6 | 5&nbsp;of&nbsp;6 |
 
 The honest read: strong models already keep small fixes small, and the second and third rows are the contract's own instructions being followed. What it buys you is proof, and decisions that come back to you instead of being made silently. One run without it chose on its own to make the function throw and to change its response shape. Small sample, raw diffs and reports, and a script to rerun it on your own agent: [`bench/`](bench).
 
@@ -129,7 +129,7 @@ Fast loops, inside a fence.
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/loop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/loop-light.svg">
-    <img alt="Inside the scope fence the agent loops: Observe, Orient, Decide, Act. A change gate trigger sends the decision to you. The same error 3 times means stop and find the root cause." src="assets/loop-light.svg" width="100%">
+    <img alt="Inside the scope fence the agent loops: Observe, Orient, Decide, Act. A change gate trigger sends the decision to you. The same error after 3 fixes means stop and find the root cause." src="assets/loop-light.svg" width="100%">
   </picture>
 </p>
 
