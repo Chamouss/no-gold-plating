@@ -29,11 +29,17 @@ The things the agent will be tempted to do. Name them.
 
 ## Constraints
 
-- <deadline, token or cost budget, platforms, performance limits>
+- Budget (BAC): <tokens, time, or dollars>
+- Deadline: <YYYY-MM-DD or none>
+- <platforms, performance limits, anything else that must hold>
+
+## Definition of Done
+
+- <acceptance criteria met with evidence, tests passing, no change gate left open>
 
 ## Approvals
 
 | Role | Who |
 | :--- | :--- |
-| Sponsor (approves scope changes) | <human> |
-| Accountable for delivery | <one person or agent> |
+| Sponsor (approves scope changes and budget) | <human> |
+| Accountable for delivery (exactly one) | <one person or agent> |

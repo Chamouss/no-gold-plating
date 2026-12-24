@@ -1,62 +1,81 @@
 ---
 name: token-evm
-description: Tracks an agent task's budget with earned value management (EVM) using tokens, cost, or time as the currency. Use when the user asks whether a task is over budget, how many tokens it will take to finish, whether to keep going or stop, or for CPI, SPI, EAC, or TCPI.
+description: Tracks an agent task's budget with earned value management (EVM), using tokens, dollars, or minutes as the currency, and says whether to continue, re-plan, or stop. Use when the user asks if a task is over budget or behind, how many tokens or how much money it will take to finish, whether to keep going, or asks for CV, SV, CPI, SPI, EAC, ETC, VAC, or TCPI.
 license: MIT
 ---
 
 # token-evm
 
-Earned value management answers two questions with numbers: are we spending faster than we are finishing, and what will it cost to finish. For agents, the currency is usually tokens (or dollars, or minutes).
+EVM answers two questions with numbers: are we spending faster than we are finishing, and what will it cost to finish. For an agent the currency is tokens, dollars, or minutes. Pick one and use it for every number.
 
-## Inputs (all from real data, never guessed)
+## What to produce
 
-| Symbol | Meaning | Agent version |
+A three-line budget report (format at the bottom), plus a decision from the table. Nothing else.
+
+## Step 1: collect four inputs from real data
+
+| Symbol | Meaning | Where it comes from |
 | :--- | :--- | :--- |
-| **BAC** | Budget at completion | Total tokens planned for the task |
-| **PV** | Planned value | Tokens planned for the work that should be done by now |
-| **EV** | Earned value | Planned tokens of the work actually done (done packages x their budget) |
-| **AC** | Actual cost | Tokens actually spent so far |
+| **BAC** | Budget at completion | The total budget in `CHARTER.md`, or the sum of package budgets in `WBS.md` |
+| **PV** | Planned value | Budget of the packages that should be done by now, per the plan |
+| **EV** | Earned value | Budget of the packages that are actually done |
+| **AC** | Actual cost | What was really spent so far (token counter, billing, clock) |
 
-Count EV only for packages that meet their Definition of Done. Half-finished work earns zero.
+- EV uses the **planned** budget of done work, not what it cost.
+- Count a package as done only when it meets its Definition of Done. Half-finished work earns zero (the 0/100 rule). This keeps EV honest.
+- If any input is missing, ask for it. Never estimate AC or EV from memory.
 
-## Formulas
-
-```text
-CV  = EV - AC            cost variance       (negative = over budget)
-SV  = EV - PV            schedule variance   (negative = behind)
-CPI = EV / AC            cost efficiency     (below 1 = over budget)
-SPI = EV / PV            schedule efficiency (below 1 = behind)
-EAC = BAC / CPI          estimate at completion, if current efficiency continues
-EAC = AC + (BAC - EV)    estimate at completion, if the overrun was a one-off
-ETC = EAC - AC           estimate to complete
-VAC = BAC - EAC          variance at completion
-TCPI = (BAC - EV) / (BAC - AC)   efficiency needed on the remaining work to hit BAC
-```
-
-## Example
-
-Plan: 5 packages x 20k tokens, so BAC = 100k. By now 3 should be done (PV = 60k). 2 are done (EV = 40k). Spent so far: 80k (AC).
+## Step 2: compute
 
 ```text
-CPI  = 40 / 80   = 0.50   spending twice the plan
-SPI  = 40 / 60   = 0.67   behind schedule
-EAC  = 100 / 0.5 = 200k   likely total if nothing changes
-TCPI = 60 / 20   = 3.0    would need 3x efficiency to land on budget: not realistic
+CV   = EV - AC                 cost variance        negative = over budget
+SV   = EV - PV                 schedule variance    negative = behind plan
+CPI  = EV / AC                 cost efficiency      below 1 = over budget
+SPI  = EV / PV                 schedule efficiency  below 1 = behind plan
+EAC  = BAC / CPI               forecast total, if the current CPI continues (default)
+EAC  = AC + (BAC - EV)         forecast total, if the overrun was a one-off
+ETC  = EAC - AC                what is left to spend
+VAC  = BAC - EAC               final over or under run (negative = over)
+TCPI = (BAC - EV) / (BAC - AC) efficiency needed on the rest to land on BAC
 ```
 
-## Decision rules
+- Use `EAC = BAC / CPI` unless you can name the one-off cause of the overrun.
+- If `AC` has already reached `BAC`, TCPI to BAC is impossible: report that the budget is spent.
+- SV here is in the budget currency, not in days.
+
+## Worked example
+
+Plan: 5 packages x 20k tokens, so BAC = 100k. By now 3 should be done, so PV = 60k. Only 2 are done, so EV = 40k. The counter says 80k spent, so AC = 80k.
+
+```text
+CV   = 40 - 80          = -40k   over budget by 40k
+SV   = 40 - 60          = -20k   behind plan by 20k of work
+CPI  = 40 / 80          = 0.50   each token buys half the planned work
+SPI  = 40 / 60          = 0.67   two thirds of the planned pace
+EAC  = 100 / 0.50       = 200k   likely total if nothing changes
+ETC  = 200 - 80         = 120k   still to spend
+VAC  = 100 - 200        = -100k  final overrun
+TCPI = (100-40)/(100-80) = 60 / 20 = 3.0   needs 3x efficiency: not realistic
+```
+
+## Step 3: decide
 
 | Signal | Do |
 | :--- | :--- |
-| CPI and SPI at or above 0.9 | Keep going |
-| CPI below 0.8 | Stop and check for a loop (circuit breaker) or a bad estimate |
-| TCPI above 1.2 | The budget will not hold. Ask the human: cut scope or raise BAC (this is a change request) |
-| EAC above the human's limit | Stop. Report EAC and options before spending more |
+| CPI and SPI both 0.9 or above | Keep going |
+| CPI or SPI between 0.8 and 0.9 | Keep going, name the cause in the report, check again after the next package |
+| CPI below 0.8 | Stop. Check for a retry loop (the circuit breaker) or a bad estimate before spending more |
+| TCPI above 1.2 | The budget will not hold. Ask the human to cut scope or raise BAC. Raising BAC is a change request |
+| EAC above the human's limit | Stop. Report EAC and the options before spending more |
+
+When several rows match, follow the strictest one.
 
 ## Report format
 
 ```text
-Budget: BAC 100k | EV 40k | AC 80k | CPI 0.50 | SPI 0.67 | EAC 200k
-Status: spending 2x plan; packages 3-5 are the risky ones
-Action: stop and ask whether to cut package 5 or raise the budget
+Budget: BAC 100k | PV 60k | EV 40k | AC 80k | CPI 0.50 | SPI 0.67 | EAC 200k | TCPI 3.0
+Status: spending 2x plan and behind; packages 3 to 5 not done
+Action: stop and ask whether to cut package 5 or raise the budget to about 200k
 ```
+
+Full formula list, including the EAC variant for combined cost and schedule pressure: `docs/evm-formulas.md`.

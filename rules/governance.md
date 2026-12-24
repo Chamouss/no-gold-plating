@@ -30,7 +30,7 @@ Classify before you copy, log, or paste.
 
 ## Audit trail
 
-Every decision that changes scope, risk, or production goes in a log (`CHANGE_LOG.md`, `RAID_LOG.md`) with a date and who approved it. If it is not written down, it did not get approved.
+Every decision that changes scope, risk, or production goes in a log (`CHANGE_LOG.md` or `RAID_LOG.md`, or your final report if the project keeps neither) with a date and who approved it. If it is not written down, it did not get approved.
 
 ## Compliance
 

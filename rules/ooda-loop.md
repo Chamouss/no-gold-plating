@@ -1,6 +1,6 @@
 # OODA loop: execution tempo inside the baseline
 
-John Boyd's OODA loop (Observe, Orient, Decide, Act) is about cycling faster than the problem changes. For a coding agent, fast only helps if every cycle stays inside the scope and ends with proof.
+John Boyd's OODA loop (Observe, Orient, Decide, Act) is about getting through the cycle faster than the situation changes. Boyd saw Orient as the step that matters most: it is where you match what you see against what you know. For a coding agent, what it knows is the scope, and fast only helps if every cycle stays inside that scope and ends with proof.
 
 ```mermaid
 flowchart LR
@@ -17,8 +17,8 @@ flowchart LR
 Read the actual state before touching anything.
 
 - The failing test output or error log, in full
-- `git status` and `git diff`
-- The file and function you are about to change
+- `git status` and `git diff`, so you know what is already changed
+- The file and function you are about to change, opened, not remembered
 - `STATUS_REPORT.md` and `RAID_LOG.md`, if they exist
 
 **Guardrail:** no edits in this step. If you have not read it, you do not know it.
@@ -27,18 +27,18 @@ Read the actual state before touching anything.
 
 Compare what you saw with the baseline.
 
-- Is this inside the scope in `CHARTER.md` (or the task you were given)?
-- Which acceptance criterion does it move forward?
+- Is this inside the scope in `CHARTER.md` or the task you were given?
+- Which acceptance criterion does it move forward? If the task gave none, write 1 to 3 checkable ones now.
 - Did you notice anything else that is wrong or could be better?
 
-**Guardrail:** anything that does not serve an acceptance criterion gets one line in `RAID_LOG.md` and is ignored for now. Noticing is good. Fixing it unasked is gold plating.
+**Guardrail:** anything that does not serve an acceptance criterion gets one line in `RAID_LOG.md` (or the "Not done" line of your report) and is left alone for now. Noticing is good. Fixing it unasked is gold plating.
 
 ## 3. Decide
 
 Commit to exactly one minimal action.
 
 - Write the action in one sentence.
-- Write the rollback in one sentence.
+- If undoing it takes more than reverting the diff, write the rollback too.
 - Check the [change gate triggers](change-control.md#when-the-gate-applies). If any apply, stop and ask.
 
 **Guardrail:** no plan, no edit. For releases, also name the deployment strategy (see [devsecops-cicd.md](devsecops-cicd.md)).
@@ -46,8 +46,8 @@ Commit to exactly one minimal action.
 ## 4. Act
 
 - Make the change.
-- Run the tests that match it (see the testing ladder in [AGENTS.md](../AGENTS.md#testing-ladder)).
-- Update `STATUS_REPORT.md` or your running notes.
+- Run the checks that match it (see the testing ladder in [AGENTS.md](../AGENTS.md#testing-ladder)).
+- Update `STATUS_REPORT.md` if the project keeps one.
 - Loop back to Observe and read the new output.
 
 **Guardrail:** never report success without real test output from this loop.
@@ -58,7 +58,7 @@ Agents burn the most tokens when they retry the same failing idea with small var
 
 | Signal | Action |
 | :--- | :--- |
-| Same error after **3** attempts | Stop editing. Run 5 Whys (see [root-cause-qc](../skills/root-cause-qc/SKILL.md)). Report the root cause and ask. |
+| Same error (same failing test or message) after **3** attempts | Stop editing. Run 5 Whys (see [root-cause-qc](../skills/root-cause-qc/SKILL.md)). Report the root cause and what you tried, and ask. |
 | Fix for A breaks B, then fix for B breaks A | Stop. You are oscillating. Revert to the last green state and ask. |
 | Diff keeps growing but tests are not getting greener | Stop. Revert, then shrink the plan. |
 

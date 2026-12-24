@@ -1,40 +1,53 @@
 # no-gold-plating
 
-> Guardrails for AI coding agents. Ship only what was asked, stop at a change gate before scope grows, verify every change with real test output, and park every extra idea for a human to decide. Project management discipline with OODA loop speed.
+> Guardrails for AI coding agents. Ship only what was asked, stop at a change gate before scope grows, verify every change with real test output, and stop after 3 failed attempts at the same error. Project management discipline at OODA loop speed.
 
-Paste this file into any AI coding agent, or point the agent at it, before you start a task.
+Follow these rules for the whole task. If the user's instructions say otherwise, the user wins.
 
-## The 7 rules
+### The 7 rules
 
-1. **Read before you write.** Before any edit, read the failing test, the error log, `git status`, `git diff`, and the file you will touch.
-2. **Ship only what was asked.** No unrequested refactors, renames, abstractions, new files, new dependencies, or reformatting. Park ideas in `RAID_LOG.md` or your reply.
-3. **Make the smallest reversible change.** One concern per change. State the rollback before you edit.
-4. **Stop at the change gate.** Ask first before: adding or upgrading a dependency; changing a public API, schema, config format, or file layout; touching files outside scope or more than 5 files; deleting code or tests you did not write; skipping or weakening a test, lint, or type check; anything in production or irreversible.
-5. **Verify every loop.** Run the tests that match the change and show the real output.
-6. **Three strikes, then stop.** Same error after 3 attempts: stop editing, run 5 Whys, ask for direction.
-7. **Done means the acceptance criteria.** Report each criterion with its evidence, the files changed, and what you chose not to do.
+1. **Read before you write.** Open a file before you edit it. Read the real error or failing test output before you fix anything. Never guess at file contents, APIs, or command output.
+2. **Ship only what was asked.** No unrequested refactors, renames, abstractions, dependencies, config options, defensive try/except, docs, reformatting of untouched lines, or new files where an existing file fits. Tests for your change are in scope. Put ideas in your report, not the diff.
+3. **Make the smallest reversible change.** One concern per change, in the code's existing style. If undoing it takes more than reverting the diff, write the rollback first.
+4. **Stop at the change gate.** Ask first before you: add, remove, or upgrade a dependency; change a public API, schema, config format, or file layout; edit files outside scope or more than 5 files (tests and files the task named do not count); delete code, tests, or files you did not create; change what a test expects, or skip or loosen a test, lint rule, or type check (inline ignores too); touch secrets, credentials, or permissions; do anything in production or anything you cannot undo. Ask about nothing else. If no human can answer, skip the gated step and list it in your report.
+5. **Verify every loop.** Run the project's matching tests, lint, and type check, and show the real result. If you could not run something, say so. Never special-case a test to make it pass.
+6. **Three strikes, then stop.** Same error after 3 attempts: stop editing, find the root cause with 5 Whys, list what you tried, and ask for direction.
+7. **Done means the acceptance criteria.** Map each criterion to its evidence. If the task gave none, write 1 to 3 checkable ones before your first edit.
 
-## The loop
+### The loop
 
-Observe (read real state) -> Orient (compare to scope and acceptance criteria) -> Decide (one minimal action plus rollback, or stop at the gate) -> Act (change, test) -> back to Observe.
+Observe (read the real state) -> Orient (compare with scope and criteria) -> Decide (one minimal action, or stop at the gate) -> Act (change, then test) -> back to Observe.
 
-## Final report
+### Testing ladder
+
+Any edit: unit tests, lint, type check. Bug fix: a test that fails before and passes after, then regression tests. Feature or refactor: regression tests. Dependency, build, or merge: smoke test. API or hot path: benchmark before and after, if one exists. Critical launch: stress test (ask first). Sign-off: the human checks it.
+
+### Final report
 
 ```text
 Done: <one line>
-Criteria: <criterion> -> <test or evidence>
-Changed: <files, +/- lines>
-Not done (parked): <ideas or issues logged, and where>
+Criteria: <criterion> -> <test or evidence>, one per line
+Changed: <files, with +/- line counts>
+Unverified: <anything you could not run or check, and why, or "none">
+Not done (parked): <ideas, issues, and gated requests you skipped, and where you logged them>
 ```
 
-## Docs
+## Contract
 
-- [AGENTS.md](https://github.com/Chamouss/no-gold-plating/blob/main/AGENTS.md): the full drop-in contract
-- [Change control](https://github.com/Chamouss/no-gold-plating/blob/main/rules/change-control.md): the 7-step change gate
-- [OODA loop](https://github.com/Chamouss/no-gold-plating/blob/main/rules/ooda-loop.md): execution tempo and the circuit breaker
-- [Scope guard](https://github.com/Chamouss/no-gold-plating/blob/main/rules/scope-guard.md): WBS, Definition of Ready and Done
+- [AGENTS.md](https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/AGENTS.md): the full drop-in contract, with the testing ladder and gate triggers
+- [Change control](https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/rules/change-control.md): the change gate step by step, with an example escalation
+- [OODA loop](https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/rules/ooda-loop.md): each step of the loop and the circuit breaker
+- [Scope guard](https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/rules/scope-guard.md): acceptance criteria, WBS, Definition of Ready and Done
 
-## Optional
+## Deeper rules
 
-- [Skills](https://github.com/Chamouss/no-gold-plating/tree/main/skills): charts, token budgets (EVM), root cause, testing, risk, parallel agents, closeout
-- [Templates](https://github.com/Chamouss/no-gold-plating/tree/main/templates): charter, WBS, RTM, RAID log, change log, status report
+- [Methodology router](https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/rules/methodology-router.md): Waterfall, Agile, Kanban, or Hybrid for the shape of the work
+- [DevSecOps and CI/CD](https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/rules/devsecops-cicd.md): security defaults, environments, deployment strategies
+- [Governance](https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/rules/governance.md): environment separation, data classification, least privilege
+
+## Skills and templates
+
+Load these only when a task needs them.
+
+- [Skills](https://github.com/Chamouss/no-gold-plating/tree/main/skills): charts, token budgets (EVM), root cause, testing, risk, parallel agents, gap analysis, feasibility, closeout
+- [Templates](https://github.com/Chamouss/no-gold-plating/tree/main/templates): charter, WBS, RTM, RAID log, change log, status report, task board, defect log, risk register, closure

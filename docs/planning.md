@@ -6,15 +6,19 @@ The rest of the project management toolkit, adapted for agent work. Reach for th
 
 Ask for three numbers instead of one: optimistic (O), most likely (M), pessimistic (P).
 
-- PERT: `(O + 4M + P) / 6`. Triangular: `(O + M + P) / 3`. Standard deviation: `(P - O) / 6`.
+- PERT: `(O + 4M + P) / 6`. Triangular: `(O + M + P) / 3`. PERT standard deviation: `(P - O) / 6`.
+- Example: O = 2, M = 4, P = 12 loops. PERT is 5, triangular is 6, and one standard deviation is about 1.7, so plan on 5 and expect 3 to 7 about two times in three.
 - Estimate in the currency that matters: loops, tokens, minutes, or dollars.
+- Analogous estimating reuses a similar past task. Parametric estimating scales a known rate (for example tokens per file). Bottom-up estimating adds up the WBS packages.
 
 ## Critical path
 
-- The critical path is the longest chain of dependent tasks. Tasks on it have zero float.
-- Float (slack): `LS - ES` or `LF - EF`. A task with float can slip that much without moving the end date.
+- The critical path is the longest chain of dependent tasks. It sets the shortest possible end date. Tasks on it normally have zero float.
+- Total float (slack): `LS - ES` or `LF - EF`. A task with float can slip that much without moving the end date. Free float is how far it can slip without delaying the next task.
 - Dependencies: FS (finish to start, the default), SS (start to start), FF (finish to finish), SF (start to finish, rare).
 - **Lead:** start the next task early (overlap). **Lag:** wait before starting (for example, wait for a deploy to propagate).
+- To shorten the schedule, **crash** (add resources to critical tasks, costs more) or **fast-track** (overlap tasks planned in sequence, risks rework). See the `agent-crashing` skill.
+- **Resource leveling** delays work until a resource is free and can move the end date. **Resource smoothing** moves work only within float and keeps the end date.
 
 Draw it with the Gantt template in the `pm-charts` skill.
 
@@ -37,7 +41,7 @@ For a solo developer working with agents, the "stakeholders" are often just you,
 
 ## Communication overhead
 
-Channels grow as `n(n - 1) / 2`. Two agents share 1 channel; eight agents share 28. This is why more agents can make a project slower.
+Channels grow as `n(n - 1) / 2`, where n counts every person and agent. Two parties share 1 channel; four share 6; eight share 28. This is why more agents can make a project slower.
 
 ## Procurement, for dependencies and services
 
@@ -53,8 +57,8 @@ Treat every new package, API, MCP server, or SaaS tool as a small procurement:
 
 Contract types as a risk lens:
 
-- **Fixed price:** risk sits with the seller. Like a flat-rate plan.
-- **Cost plus:** risk sits with the buyer. Like usage-based pricing that grows with your traffic.
-- **Time and materials:** fits short or unclear scope. Like pay-as-you-go while you prototype.
+- **Firm fixed price (FFP):** one agreed price, so the cost risk sits with the seller. Like a flat-rate plan.
+- **Cost plus (cost-reimbursable):** the buyer pays the seller's actual costs plus a fee, so the cost risk sits with the buyer. Like paying a contractor their cloud bill plus a margin.
+- **Time and materials (T&M):** a fixed rate per hour or per unit, with the quantity open. Fits short or unclear scope, and the buyer carries the quantity risk. Like pay-as-you-go usage pricing.
 
 Adding any of them is a dependency change, so it goes through the change gate.

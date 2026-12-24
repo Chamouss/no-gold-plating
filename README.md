@@ -8,46 +8,68 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-E8B54A?style=flat-square"></a>
-  <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-9-E8B54A?style=flat-square"></a>
-  <img alt="Works with Claude Code, Cursor, Codex" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex-30363D?style=flat-square">
+  <a href="https://agentskills.io"><img alt="Agent Skills: 9" src="https://img.shields.io/badge/Agent%20Skills-9-E8B54A?style=flat-square"></a>
+  <img alt="Works with Claude Code, Cursor, Codex, Copilot" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20Copilot-30363D?style=flat-square">
   <a href="https://github.com/Chamouss/no-gold-plating/actions/workflows/validate.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Chamouss/no-gold-plating/validate.yml?branch=main&style=flat-square&label=validate"></a>
+</p>
+
+<p align="center">
+  <a href="#install-in-30-seconds"><b>Install</b></a> ·
+  <a href="#the-7-rules"><b>The 7 rules</b></a> ·
+  <a href="#what-changes-in-practice"><b>Before and after</b></a> ·
+  <a href="#whats-inside"><b>What's inside</b></a> ·
+  <a href="#faq"><b>FAQ</b></a>
 </p>
 
 You ask your agent for a one-line fix. You get back a renamed module, a new `utils/` folder, a fresh dependency, a "while I was here" refactor, and tests that were never run.
 
-**no-gold-plating** is a drop-in contract that stops that. Seven rules, one change gate, and a fast loop. The agent ships exactly what you asked, proves it with real test output, and writes every extra idea down for you to approve later.
+Project managers have a name for this: **gold plating**, adding work nobody asked for. It feels helpful. It costs you a long review, a risky diff, and a bug you did not have before.
+
+**no-gold-plating** is one drop-in `AGENTS.md` that stops it. Seven rules, one change gate, a fast loop. The agent ships exactly what you asked, proves it with real test output, and writes every extra idea down for you to approve later.
 
 <p align="center">
   <img alt="Illustrative replay: the agent reads the failing test, stops at the change gate twice, changes one line, and runs the tests" src="assets/demo.svg" width="100%">
 </p>
+<p align="center"><sub>Illustrative replay, not a recording. Source: <a href="assets/demo.sh"><code>assets/demo.sh</code></a></sub></p>
 
 ## Install in 30 seconds
 
-**Any agent that reads `AGENTS.md`** (Codex, Cursor, Claude Code, GitHub Copilot, and more):
+**1. Drop in the contract.** Run this at your repo root:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/AGENTS.md -o AGENTS.md
 ```
 
-**Claude Code** also reads `CLAUDE.md`. Add one line so the contract loads every session:
+Already have an `AGENTS.md`? Use `>> AGENTS.md` instead of `-o AGENTS.md` to append, so you keep your own notes.
+
+**2. Claude Code only: import it.** Claude Code reads `AGENTS.md` on its own only when there is no `CLAUDE.md`. This line makes it load every session either way:
 
 ```bash
 echo '@AGENTS.md' >> CLAUDE.md
 ```
 
-**Skills** (charts, token budgets, root cause, and more), with the [`skills`](https://github.com/vercel-labs/skills) CLI:
+That's it. Codex, Cursor, and GitHub Copilot read `AGENTS.md` from the repo root with no extra step.
+
+<details>
+<summary><b>Optional: skills, or no install at all</b></summary>
+
+<br>
+
+**Skills** (charts, token budgets, root cause, and more) install with the [`skills`](https://github.com/vercel-labs/skills) CLI. It detects your agents and asks before it writes anything:
 
 ```bash
-npx skills add Chamouss/no-gold-plating --list   # preview first
+npx skills add Chamouss/no-gold-plating --list   # preview the 9 skills
 npx skills add Chamouss/no-gold-plating          # install
 ```
 
-**No install at all:** paste this into your agent.
+**No install at all:** paste this into any agent, including chat-only and local models.
 
 ```text
 Before you start, read https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/llms.txt
 and follow it for this whole task.
 ```
+
+</details>
 
 ## The 7 rules
 
@@ -59,19 +81,32 @@ and follow it for this whole task.
 6. **Three strikes, then stop.** Same error 3 times: stop editing, find the root cause, ask.
 7. **Done means the acceptance criteria.** Map each criterion to its evidence, and list what you did not do.
 
-That is the whole core. Everything else in this repo is optional depth you can load when a task needs it.
+That is the whole core. Everything else in this repo is optional depth that loads only when a task needs it.
 
 ## What changes in practice
 
-Same prompt, same codebase: *"Fix the off-by-one in pagination."* An illustrative example, not a benchmark.
+Same prompt, same codebase: *"Fix the off-by-one in pagination."*
 
 | | Without | With no-gold-plating |
-| :--- | :--- | :--- |
+| :--- | :---: | :---: |
 | Files changed | 9 | **1** |
-| New dependencies | 1 | **0** (logged as a change request) |
-| Unrequested changes | 6 | **0** (2 parked in `RAID_LOG.md`) |
-| Tests run before "done" | 0 | **60** (unit and regression) |
+| New dependencies | 1 | **0**, logged as a change request |
+| Unrequested changes | 6 | **0**, 2 parked in `RAID_LOG.md` |
+| Tests run before "done" | 0 | **60**, unit and regression |
 | Time to review the diff | 15 minutes | **15 seconds** |
+
+<sub>Illustrative example, not a benchmark. Your numbers will vary.</sub>
+
+Every task ends with the same short report, so you can review the work in one glance:
+
+```text
+Done: fixed the off-by-one in paginate(), pages no longer drop an item
+Criteria: every full page returns 10 items -> paginate.test.ts:42 passes
+          no other behavior changes        -> regression 48/48 passed
+Changed: src/paginate.ts (+1 -1)
+Unverified: none
+Not done (parked): lodash.chunk swap (CR-003), helper renames (RAID_LOG.md)
+```
 
 ## How it works
 
@@ -87,29 +122,31 @@ flowchart LR
     A -->|same error 3x| B["Stop, find root cause"]
 ```
 
-- **The OODA loop** (Observe, Orient, Decide, Act) from military strategist John Boyd sets the tempo: short cycles, each ending in proof.
-- **Project management basics** set the fence: a written scope, a change gate, a log for everything out of scope.
-- Without the fence, speed turns into scope creep. Without the speed, the fence turns into paperwork. You need both.
+- **The speed:** the OODA loop (Observe, Orient, Decide, Act) from military strategist John Boyd. Short cycles, each one ending in proof.
+- **The fence:** project management basics. A written scope, a change gate, and a log for everything out of scope.
+- **Why both:** without the fence, speed turns into scope creep. Without the speed, the fence turns into paperwork.
 
 ## What's inside
 
-| Folder | What it is | When you need it |
+| Path | What it is | When you need it |
 | :--- | :--- | :--- |
 | [`AGENTS.md`](AGENTS.md) | The contract | Always |
 | [`llms.txt`](llms.txt) | The contract as one paste-able file | Agents without file access |
-| [`rules/`](rules) | The OODA loop, change gate, scope guard, methodology router, DevSecOps, governance | When you want the reasoning behind a rule |
-| [`skills/`](skills) | 9 [Agent Skills](https://agentskills.io) that load only when relevant | Bigger tasks, multi-agent work, reporting |
-| [`templates/`](templates) | Charter, WBS, RAID log, change log, status report, and more | Projects that last more than one session |
+| [`rules/`](rules) | The reasoning behind each rule: OODA loop, change gate, scope guard, and more | When you want the why |
+| [`skills/`](skills) | 9 [Agent Skills](https://agentskills.io) that load only when relevant | Bigger tasks, parallel agents, reporting |
+| [`templates/`](templates) | Charter, RAID log, change log, status report, and more | Projects that last more than one session |
 | [`docs/`](docs) | Formula sheet, planning reference, where the ideas come from | Reference |
 
 <details>
 <summary><b>The 9 skills</b></summary>
 
+<br>
+
 | Skill | Use it when |
 | :--- | :--- |
-| [`pm-charts`](skills/pm-charts/SKILL.md) | "Are we on track?", "Is scope growing?", "Which bugs matter most?" Draws burndown, burnup, velocity, Pareto, control charts, Gantt, and fishbone from real data only. |
+| [`pm-charts`](skills/pm-charts/SKILL.md) | "Are we on track?" Burndown, burnup, Pareto, control charts, and Gantt, from real data only |
 | [`qa-and-cicd`](skills/qa-and-cicd/SKILL.md) | Picking which tests to run for a change, and setting quality KPIs |
-| [`root-cause-qc`](skills/root-cause-qc/SKILL.md) | The circuit breaker tripped: 5 Whys, fishbone, Pareto, one verified fix |
+| [`root-cause-qc`](skills/root-cause-qc/SKILL.md) | The three-strikes breaker tripped: 5 Whys, fishbone, one verified fix |
 | [`token-evm`](skills/token-evm/SKILL.md) | "Are we over budget?" Earned value math with tokens as the currency |
 | [`risk-and-raid`](skills/risk-and-raid/SKILL.md) | Logging risks, assumptions, issues, decisions, and parked ideas |
 | [`agent-crashing`](skills/agent-crashing/SKILL.md) | Running agents in parallel with worktrees, WIP limits, one owner per package |
@@ -122,18 +159,24 @@ flowchart LR
 <details>
 <summary><b>The templates</b></summary>
 
-Start with three: [`CHARTER.md`](templates/CHARTER.md) (what done means and what is out of scope), [`RAID_LOG.md`](templates/RAID_LOG.md) (where parked ideas go), and [`CHANGE_LOG.md`](templates/CHANGE_LOG.md) (every scope change, approved or not).
+<br>
 
-On longer projects, add [`WBS.md`](templates/WBS.md), [`RTM.md`](templates/RTM.md), [`STATUS_REPORT.md`](templates/STATUS_REPORT.md), [`TASK_BOARD.md`](templates/TASK_BOARD.md), [`DEFECT_LOG.md`](templates/DEFECT_LOG.md), [`RISK_REGISTER.md`](templates/RISK_REGISTER.md), and [`CLOSURE.md`](templates/CLOSURE.md).
+Start with three: [`CHARTER.md`](templates/CHARTER.md) (what done means and what is out of scope), [`RAID_LOG.md`](templates/RAID_LOG.md) (where parked ideas go), and [`CHANGE_LOG.md`](templates/CHANGE_LOG.md) (every scope change, approved or not). `AGENTS.md` looks for them by name, so put them at the repo root:
 
 ```bash
-mkdir -p .pm && curl -fsSL https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/templates/{CHARTER,RAID_LOG,CHANGE_LOG}.md -o ".pm/#1.md"
+curl -fsSL -o "#1.md" "https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/templates/{CHARTER,RAID_LOG,CHANGE_LOG}.md"
 ```
+
+Keep the quotes: they let curl, not your shell, expand the braces into three downloads.
+
+On longer projects, add [`WBS.md`](templates/WBS.md), [`RTM.md`](templates/RTM.md), [`STATUS_REPORT.md`](templates/STATUS_REPORT.md), [`TASK_BOARD.md`](templates/TASK_BOARD.md), [`DEFECT_LOG.md`](templates/DEFECT_LOG.md), [`RISK_REGISTER.md`](templates/RISK_REGISTER.md), and [`CLOSURE.md`](templates/CLOSURE.md).
 
 </details>
 
 <details>
 <summary><b>The testing ladder</b></summary>
+
+<br>
 
 | You just... | Run |
 | :--- | :--- |
@@ -149,7 +192,9 @@ mkdir -p .pm && curl -fsSL https://raw.githubusercontent.com/Chamouss/no-gold-pl
 <details>
 <summary><b>Token budgets with earned value</b></summary>
 
-Treat tokens like money. If the agent has spent 80k tokens to finish work planned at 40k, its cost performance index is `CPI = EV / AC = 0.5`, and the estimate at completion is `EAC = BAC / CPI`, double the plan. The [`token-evm`](skills/token-evm/SKILL.md) skill turns that into a stop or go decision. Full formulas: [`docs/evm-formulas.md`](docs/evm-formulas.md).
+<br>
+
+Treat tokens like money. If the agent has spent 80k tokens to finish work planned at 40k, its cost performance index is `CPI = EV / AC = 0.5`, and the estimate at completion is `EAC = BAC / CPI`: double the plan. The [`token-evm`](skills/token-evm/SKILL.md) skill turns that into a stop or go call. Full formulas: [`docs/evm-formulas.md`](docs/evm-formulas.md).
 
 </details>
 
@@ -159,17 +204,17 @@ Treat tokens like money. If the agent has spent 80k tokens to finish work planne
 No. The core is seven rules and one gate, and the gate only fires on real scope changes. A normal bug fix never touches a template. The heavier tools are skills that load only when a task calls for them.
 
 **Will it make my agent slower?**
-It makes each loop a little more careful and the whole task faster. The biggest time sinks with agents are reviewing bloated diffs and untangling retries; rules 2 and 6 cut both.
+Each loop gets a little more careful. The whole task gets faster, because the biggest time sinks with agents are reviewing bloated diffs and untangling retries. Rules 2 and 6 cut both.
 
 **My agent still gold-plates sometimes.**
-Rules are guidance, not a sandbox. Put the out-of-scope list in your prompt or `CHARTER.md`; agents follow a named exclusion far better than a general one. Then review diffs against rule 2.
+Rules are guidance, not a sandbox. Name the exclusions in your prompt or `CHARTER.md`: agents follow "do not touch `auth/`" far better than "stay in scope". Then review the diff against rule 2.
 
 **Does it work with local models?**
 Yes. `llms.txt` is plain text and short enough for small context windows.
 
 ## Security
 
-Everything here is Markdown, plus one small Python validator for this repo's own CI. Nothing makes network calls, runs on install, or asks for credentials. Read any file before you install it, or preview with `npx skills add Chamouss/no-gold-plating --list`.
+Everything here is Markdown, plus one small Python validator for this repo's own CI. Nothing makes network calls, runs on install, or asks for credentials. Read any file before you install it, or preview the skills with `npx skills add Chamouss/no-gold-plating --list`.
 
 ## Credits
 
@@ -177,6 +222,8 @@ The ideas come from the project management body of knowledge (the material behin
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). The one rule for pull requests is the one in the name.
 
+If this saved you a review, a star helps other people find it.
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © Thesubercorp

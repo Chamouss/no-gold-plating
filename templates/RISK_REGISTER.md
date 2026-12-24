@@ -6,7 +6,13 @@ The full catalog for larger projects. Small projects can keep risks in `RAID_LOG
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | R-1 | Because <cause>, <event> may happen, causing <effect> | Technical | 3 | 4 | 12 | <...> | Mitigate | <...> | <...> | Watching |
 
+Score = P x I. 15 to 25: tell the human now. 8 to 14: watch the trigger. 1 to 7: note it.
+
 Response types for threats: Avoid, Mitigate, Transfer, Accept, Escalate. For opportunities: Exploit, Enhance, Share, Accept, Escalate.
+
+Status: Watching, Triggered (now an `I-n` in `RAID_LOG.md`), Closed.
+
+When you have real dollar figures, add an EMV per risk: probability (%) x impact ($). Threats are negative. The sum of threat EMVs is a starting size for the contingency reserve.
 
 ## Reserves
 

@@ -1,12 +1,21 @@
 ---
 name: qa-and-cicd
-description: Picks which tests to run for a given change (unit, smoke, regression, performance, stress, user acceptance) and sets KPIs and OKRs for quality. Use after any code change, before claiming a task is done, before a release, or when the user asks what to test, how to verify a change, or how to measure quality.
+description: Picks which tests to run for a given change (unit, smoke, regression, performance, stress, user acceptance), runs the bug-fix test protocol, and sets quality KPIs and OKRs. Use after any code change, before claiming a task is done, before a release or merge, when CI fails, or when the user asks what to test, how to verify a change, or how to measure quality.
 license: MIT
 ---
 
 # qa-and-cicd
 
-Run the tests that match the change. Not fewer (you miss breakage), not all of them every time (you burn time and tokens).
+Run the tests that match the change. Not fewer (you miss breakage), and not everything every time (you burn time and tokens).
+
+## What to produce
+
+After every change, a test line with the real output behind it:
+
+```text
+Tests: <command> -> <passed>/<total>, <failed> failed   (output shown above)
+Not run: <test level> because <reason>   (only if something was skipped)
+```
 
 ## The testing ladder
 
@@ -16,10 +25,10 @@ Run the tests that match the change. Not fewer (you miss breakage), not all of t
 | Built or merged | **Smoke** test | Proves it starts and the main paths work |
 | Fixed a bug, refactored, or changed a feature | **Regression** suite for the touched area | Proves you did not break what worked |
 | Changed an API, a query, or a heavy UI | **Performance** check, before and after | Catches slowdowns early |
-| Are about to launch a critical service | **Stress** test (ask first) | Finds the breaking point |
+| Are about to launch a critical service | **Stress** test (ask first, it can be costly) | Finds the breaking point |
 | Are about to sign off | **UAT** (user acceptance testing) | The human checks it against the charter |
 
-Climb only as high as the change needs. Always show the real output.
+Climb only as high as the change needs. Each row includes the rows above it that apply.
 
 ## Bug fix protocol
 
@@ -27,6 +36,7 @@ Climb only as high as the change needs. Always show the real output.
 2. Fix the bug.
 3. Run the new test and show it passing.
 4. Run the regression suite for the area.
+5. Log it as `BUG-n` in `DEFECT_LOG.md` if the project keeps one.
 
 ## Verification vs. validation
 
@@ -35,17 +45,17 @@ Climb only as high as the change needs. Always show the real output.
 
 An agent can verify. Only the human can validate.
 
-## Never
+## Never, without asking first
 
 - skip, delete, or `.skip()` a failing test to get green
 - loosen an assertion so it passes
-- mark a task done with tests "not run" unless you say so plainly and why
+- disable a lint rule, type check, or CI step
 
-All three trigger the change gate.
+Each of these is a change gate trigger. Also never report a task as done with tests not run, unless you say so plainly and why.
 
 ## KPIs and OKRs
 
-Pair an outcome goal (OKR) with numbers you can measure (KPIs).
+Pair one outcome goal (OKR) with numbers you can measure (KPIs). Only set targets the human agrees to.
 
 ```text
 Objective: releases stop breaking checkout
@@ -56,5 +66,5 @@ KPIs: escaped defects per release, CI pass rate, mean time to restore
 
 ## Audits and the warranty period
 
-- Schedule periodic reviews of code, security, and docs. Log findings in `DEFECT_LOG.md` or `RAID_LOG.md`.
-- After launch, keep a **warranty period** (for example, 7 to 14 days) of closer monitoring. Regressions found in this window go straight to the top of the queue.
+- Schedule periodic reviews of code, security, and docs. Log findings as `BUG-n` in `DEFECT_LOG.md` or `R-n` / `I-n` in `RAID_LOG.md`.
+- After launch, keep a **warranty period** (for example 7 to 14 days) of closer monitoring. Regressions found in this window go to the top of the queue.

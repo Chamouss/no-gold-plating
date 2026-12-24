@@ -8,15 +8,15 @@ flowchart TD
     Q1 -->|yes| W["Waterfall"]
     Q1 -->|no| Q2{"Stream of small,<br/>independent items?"}
     Q2 -->|yes| K["Kanban"]
-    Q2 -->|no| Q3{"Goal clear, details<br/>will evolve?"}
-    Q3 -->|yes| A["Agile / Scrum"]
-    Q3 -->|mixed| H["Hybrid"]
+    Q2 -->|no| Q3{"Fixed core with an<br/>evolving edge?"}
+    Q3 -->|yes| H["Hybrid"]
+    Q3 -->|no| A["Agile / Scrum"]
 ```
 
 | Method | Use when | How the agent works |
 | :--- | :--- | :--- |
 | **Waterfall** | Fixed scope, compliance, migrations, anything where a late change is expensive | Full charter and WBS first. Phase gates. Every change through the gate. |
-| **Agile / Scrum** | A product feature whose details will be discovered | Short iterations (a session, a day, or 1 to 4 weeks). User stories that pass INVEST. DoR and DoD on every story. |
+| **Agile / Scrum** | A goal that is clear but whose details will be discovered | Short iterations (a session, a day, or 1 to 4 weeks). User stories that pass INVEST. DoR and DoD on every story. |
 | **Kanban** | Bug fixes, maintenance, support queues | `TASK_BOARD.md` with strict WIP limits. Pull one item, finish it, pull the next. |
 | **Hybrid** | A fixed core with an evolving edge | Waterfall for the core (schema, API contract), Agile for the UI and polish. |
 

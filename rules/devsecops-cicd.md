@@ -13,14 +13,14 @@ An agent must never:
 
 - commit secrets, tokens, `.env` files, or private keys
 - widen permissions (IAM roles, file modes, CORS, firewall rules) without the change gate
-- disable a security check to make CI green
-- add a dependency without checking that it is maintained and widely used
+- disable or skip a security check to make CI green
+- propose a dependency without checking that it is maintained, widely used, and spelled right (typosquatted packages are a real attack)
 
 An agent should:
 
 - run the project's secret scanner and dependency audit if they exist
 - prefer the standard library or an existing dependency over a new one
-- keep credentials in the platform's secret store, never in code
+- keep credentials in the platform's secret store, never in code or logs
 
 ## Environments
 
@@ -28,18 +28,20 @@ An agent should:
 dev  ->  test / QA  ->  staging (mirror of prod)  ->  production
 ```
 
-Never test in production. An agent works in dev, proves it in test, and only a human promotes to production unless the human has explicitly delegated that step.
+An agent never tests in production. It works in dev, proves the change in test, and leaves promotion to production to a human unless the human has explicitly delegated that step.
 
-## Deployment strategies (lowest risk first)
+## Deployment strategies
 
-| Strategy | Blast radius | Use for |
-| :--- | :--- | :--- |
-| **Blue-green** | Very low; instant switch back | Services with two identical environments |
-| **Canary** | Very low; small % of traffic first | High traffic services with good monitoring |
-| **Phased / rolling** | Low to medium | Fleets, mobile staged rollouts |
-| **Pilot** | Low; one team or site | Internal tools, new workflows |
-| **Parallel** | Low, but costly | Replacing a system you cannot afford to lose |
-| **Big bang** | Highest | Only with explicit human approval |
+Pick the one with the smallest exposure and the fastest rollback that the project supports.
+
+| Strategy | Who is exposed at first | Rollback | Use for |
+| :--- | :--- | :--- | :--- |
+| **Canary** | A small % of traffic | Route traffic back | High traffic services with good monitoring |
+| **Blue-green** | Everyone, at the switch | Instant: switch back | Services with two identical environments |
+| **Pilot** | One team or site | Move the pilot group back | Internal tools, new workflows |
+| **Phased / rolling** | One batch at a time | Stop the rollout, roll back batches | Fleets, mobile staged rollouts |
+| **Parallel** | Nobody depends on the new system yet | Keep using the old system | Replacing a system you cannot afford to lose (costly: you run both) |
+| **Big bang** | Everyone, at once | Slow and risky | Only with explicit human approval |
 
 ## Operational change gate
 

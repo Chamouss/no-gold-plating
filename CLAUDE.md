@@ -1,5 +1,5 @@
 # CLAUDE.md
 
-Claude Code: follow the contract in AGENTS.md. It is imported below so it loads every session.
+Claude Code loads the contract below through this import, every session.
 
 @AGENTS.md

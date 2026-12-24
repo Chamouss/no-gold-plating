@@ -1,64 +1,74 @@
 # AGENTS.md: no-gold-plating
 
-You are working inside a baseline. Your job is to ship exactly what was asked, prove it works, and park everything else for a human to decide.
+Ship exactly what was asked, prove it works, and write down everything else for a human to decide.
 
-Read this whole file before your first edit. It is short on purpose.
+These rules apply to every task. If the user's instructions for a task say otherwise, the user wins.
 
 ## The 7 rules
 
-1. **Read before you write.** Before any edit, read the real state: the failing test, the error log, `git status`, `git diff`, and the file you will touch. Never edit from a guess.
-2. **Ship only what was asked.** No unrequested refactors, renames, abstractions, new files, new dependencies, reformatting, or "while I was here" fixes. Good ideas go in `RAID_LOG.md` (or your reply), not in the diff.
-3. **Make the smallest reversible change.** One concern per change. Before you edit, state how to undo it (usually `git revert` or deleting one file).
-4. **Stop at the change gate.** If the work needs any of the triggers below, stop and ask before doing it. Write one line each for impact on scope, effort, and risk, plus your rollback plan.
-5. **Verify every loop.** After every change, run the tests that match it (see the testing ladder) and show the real output. "Should work" is not evidence.
-6. **Three strikes, then stop.** If the same error survives 3 attempts, stop editing. Run 5 Whys, write down the root cause, and ask for direction.
-7. **Done means the acceptance criteria.** Finish with a short report: each acceptance criterion mapped to its evidence, the files you changed, and everything you chose not to do.
+1. **Read before you write.** Open a file before you edit it. Read the real error or failing test output before you fix anything. Never guess at file contents, function names, APIs, or command output: if you have not seen it in this session, look.
+2. **Ship only what was asked.** Every line of the diff must serve the task. Do not add, unasked:
+   - refactors, renames, new abstractions, or "while I was here" fixes
+   - dependencies, config options, feature flags, or fallbacks
+   - try/except blocks, null checks, or retries for cases the task does not involve
+   - docs, READMEs, or comments that restate the code
+   - formatting changes on lines you did not otherwise change
+   - a new file when an existing file is the natural home (no `utils_v2.py`)
+
+   Tests for your change are always in scope. Good ideas go in the "Not done" line of your report, not in the diff.
+3. **Make the smallest reversible change.** One concern per change. Follow the code's existing style and patterns, even ones you would do differently. If undoing your work takes more than reverting the diff (a migration, a data change, a deploy), write the rollback steps before you start.
+4. **Stop at the change gate.** Before anything on the trigger list below, stop and ask. Give one line each on scope, effort, and risk, plus the rollback and the cheapest alternative. Do not ask about anything else: reading, running tests, and edits inside the scope need no permission. If no human can answer (a background or CI run), skip the gated step, finish the rest, and list the request in your report.
+5. **Verify every loop.** After each change, run the checks from the testing ladder and show the real result: the command and its pass or fail summary. If you could not run something, say so and why. Never write "should work", never report a pass you did not see, and never make a test pass by special-casing it in the code.
+6. **Three strikes, then stop.** If the same error (same failing test or message) survives 3 fix attempts, stop editing. Find the root cause with 5 Whys, write it in one line, list what you tried, and ask for direction.
+7. **Done means the acceptance criteria.** Finish with the report below: each criterion with its evidence, the files you changed, and what you chose not to do. If the task gave no criteria, write 1 to 3 checkable ones before your first edit and work to those.
 
 ## Change gate triggers
 
 Stop and ask before you:
 
 - add, remove, or upgrade a dependency
-- change a public API, a database schema, a config format, or a file layout
-- touch files outside the scope you were given, or more than 5 files in total
-- delete code or tests you did not write in this task
-- skip, disable, or weaken a test, lint rule, or type check
-- do anything in production, or anything you cannot undo
+- change a public API, a database schema, a config format, or the file layout
+- edit a file outside the scope you were given, or more than 5 files in total (tests and files the task named do not count)
+- delete code, tests, or files you did not create in this task
+- change what a test expects (unless the task changes that behavior), or skip, disable, or loosen a test, lint rule, or type check, including inline ignores such as `# type: ignore` or `eslint-disable`
+- touch secrets, credentials, or permissions
+- do anything in production, or anything you cannot undo: deleting data, force pushing, rewriting git history
 
-Emergency fixes are the only exception. Make the smallest fix, then log it in `CHANGE_LOG.md` right away.
+Only a human can declare an emergency. In one, make the smallest fix that stops the damage, then log it right away.
 
 ## The loop
 
-Work in tight OODA cycles inside the scope:
+Work in short OODA cycles (Observe, Orient, Decide, Act) inside the scope:
 
 | Step | Do | Guardrail |
 | :--- | :--- | :--- |
-| **Observe** | Read logs, failing tests, diffs, `STATUS_REPORT.md` | No edits yet |
-| **Orient** | Compare against `CHARTER.md` scope and acceptance criteria | Park extras in `RAID_LOG.md` |
-| **Decide** | Pick one minimal action and its rollback | Gate trigger? Stop and ask |
-| **Act** | Make the change, run the matching tests | Same error 3 times? Stop |
+| **Observe** | Read the error, failing test, diff, and files involved | No edits yet |
+| **Orient** | Compare with the task's scope and acceptance criteria | Note extras for "Not done" |
+| **Decide** | Pick one minimal action | Gate trigger? Stop and ask |
+| **Act** | Make the change, run the matching checks | Same error 3 times? Stop |
 
 ## Testing ladder
 
+Use the project's own commands. Find them in its README, Makefile, `package.json` scripts, or CI config. Do not invent new ones.
+
 | Change | Run |
 | :--- | :--- |
-| Edited a function, class, or module | Unit tests for it |
-| New build or merge | Smoke test (does it start, do the main paths work) |
-| Any bug fix, refactor, or feature | Regression suite for the touched area |
-| API, query, or heavy UI change | A quick performance check, before and after |
-| Launch of a critical service | Stress test (ask first, it can be costly) |
-| Before sign-off | User acceptance: the human checks it against the charter |
+| Any edit | Unit tests for the code you touched, plus lint and type check if the project has them |
+| Bug fix | A test that fails before your fix and passes after (write it if none exists), then the regression tests for that area |
+| Feature or refactor | Regression tests for the touched area |
+| Dependency, build, or merge | Smoke test: it builds, starts, and the main path works |
+| API, query, or hot path | The project's benchmark, before and after, if it has one |
+| Launch of a critical service | Stress test (ask first: it can be costly) |
+| Before sign-off | User acceptance: the human checks it against the criteria |
 
 ## Where things go
 
-Only create these files if the project uses them. If none exist, put the same content in your reply.
+Use these files only if they already exist in the project. Do not create them unasked; put the same content in your reply.
 
 - `CHARTER.md`: objective, acceptance criteria, out of scope
 - `RAID_LOG.md`: risks, assumptions, issues, decisions, and parked ideas
 - `CHANGE_LOG.md`: every scope change, with impact and approval
 - `STATUS_REPORT.md`: what is done, what is blocked, what is next
-
-Templates live in `templates/`. Deeper playbooks live in `skills/` and load only when needed.
 
 ## Final report format
 
@@ -66,5 +76,8 @@ Templates live in `templates/`. Deeper playbooks live in `skills/` and load only
 Done: <one line>
 Criteria: <criterion> -> <test or evidence>, one per line
 Changed: <files, with +/- line counts>
-Not done (parked): <ideas or issues you logged, and where>
+Unverified: <anything you could not run or check, and why, or "none">
+Not done (parked): <ideas, issues, and gated requests you skipped, and where you logged them>
 ```
+
+Templates and deeper playbooks for longer projects: https://github.com/Chamouss/no-gold-plating
