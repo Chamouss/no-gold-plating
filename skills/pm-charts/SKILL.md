@@ -1,6 +1,6 @@
 ---
 name: pm-charts
-description: Draws one project chart (burndown, burnup, velocity, Pareto, control chart, Gantt with critical path, fishbone) as Mermaid or ASCII from real project data, then states the status and the next action. Use when the user asks how the work is going, whether it will finish on time, about scope creep, sprint velocity, which bugs matter most, why a metric spiked, the schedule or critical path, or the root cause of a failure. Never invents data.
+description: Draws one project chart (burndown, burnup, velocity, Pareto, control chart, Gantt with critical path, fishbone) as Mermaid or ASCII from real project data, then states the status and the next action. Use when the user asks how the work is going, whether it will finish on time, about scope creep, sprint velocity, which bugs matter most, why a metric spiked, the schedule or critical path, or for a fishbone diagram. Never invents data. For a full root cause analysis, use root-cause-qc instead.
 license: MIT
 ---
 
@@ -33,7 +33,7 @@ Turn real project data into one chart and one decision.
 | "Is scope growing?", "Show scope creep" | Burnup (done vs. total scope) | Mermaid `xychart-beta` |
 | "How fast are we?", "Sprint throughput" | Velocity per sprint | Mermaid `xychart-beta` bar. Flag a drop of 25% or more from the average |
 | "Which bugs matter most?", "80/20" | Pareto | ASCII bars sorted descending, with cumulative % |
-| "Is the process stable?", "Why the spike?" | Control chart | Mermaid `xychart-beta` or ASCII, with mean, UCL, LCL |
+| "Is the process stable?", "Why the spike?" | Control chart | Mermaid `xychart-beta` or ASCII, with mean and upper and lower control limits (UCL, LCL) |
 | "Schedule", "Dependencies", "Critical path" | Gantt | Mermaid `gantt`, critical tasks marked `crit` |
 | "Root cause", "Why did this break?" | Fishbone (Ishikawa) | Mermaid `flowchart LR` |
 
@@ -87,6 +87,8 @@ Compare the latest sprint with the average of the earlier ones. Here (21 + 24 + 
 
 ### Pareto
 
+The 80/20 view: a few causes usually make up most of the defects.
+
 ```text
 Defects by cause (sorted)            count  cum%
 Null handling      ################   16    40%
@@ -100,7 +102,7 @@ Sort by count, keep "Other" last, and compute cum% as running total / grand tota
 
 ### Control chart
 
-Set the limits from a baseline: a run of at least 20 points from when the process was stable (for example CI duration per run last month). Then plot new points against them. Limits computed from a short series that includes the spike will hide the spike.
+A control chart shows whether a process is stable or something changed. Set the limits from a baseline: a run of at least 20 points from when the process was stable (for example CI duration per run last month). Then plot new points against them. Limits computed from a short series that includes the spike will hide the spike.
 
 ```text
 mean  = average of the baseline points

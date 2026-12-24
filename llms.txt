@@ -11,7 +11,7 @@ Follow these rules for the whole task. If the user's instructions say otherwise,
 3. **Make the smallest reversible change.** One concern per change, in the code's existing style. If undoing it takes more than reverting the diff, write the rollback first.
 4. **Stop at the change gate.** Ask first before you: add, remove, or upgrade a dependency; change a public API, schema, config format, or file layout; edit files outside scope or more than 5 files (tests and files the task named do not count); delete code, tests, or files you did not create; change what a test expects, or skip or loosen a test, lint rule, or type check (inline ignores too); touch secrets, credentials, or permissions; do anything in production or anything you cannot undo. Ask about nothing else. If no human can answer, skip the gated step and list it in your report.
 5. **Verify every loop.** Run the project's matching tests, lint, and type check, and show the real result. If you could not run something, say so. Never special-case a test to make it pass.
-6. **Three strikes, then stop.** Same error after 3 attempts: stop editing, find the root cause with 5 Whys, list what you tried, and ask for direction.
+6. **Three strikes, then stop.** Same error after 3 fix attempts: stop editing, find the root cause with 5 Whys (ask "why?" until you reach a fixable cause), list what you tried, and ask for direction.
 7. **Done means the acceptance criteria.** Map each criterion to its evidence. If the task gave none, write 1 to 3 checkable ones before your first edit.
 
 ### The loop
@@ -37,7 +37,7 @@ Not done (parked): <ideas, issues, and gated requests you skipped, and where you
 - [AGENTS.md](https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/AGENTS.md): the full drop-in contract, with the testing ladder and gate triggers
 - [Change control](https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/rules/change-control.md): the change gate step by step, with an example escalation
 - [OODA loop](https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/rules/ooda-loop.md): each step of the loop and the circuit breaker
-- [Scope guard](https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/rules/scope-guard.md): acceptance criteria, WBS, Definition of Ready and Done
+- [Scope guard](https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/rules/scope-guard.md): acceptance criteria, work breakdown structure (WBS), Definition of Ready and Done
 
 ## Deeper rules
 
@@ -49,5 +49,5 @@ Not done (parked): <ideas, issues, and gated requests you skipped, and where you
 
 Load these only when a task needs them.
 
-- [Skills](https://github.com/Chamouss/no-gold-plating/tree/main/skills): charts, token budgets (EVM), root cause, testing, risk, parallel agents, gap analysis, feasibility, closeout
-- [Templates](https://github.com/Chamouss/no-gold-plating/tree/main/templates): charter, WBS, RTM, RAID log, change log, status report, task board, defect log, risk register, closure
+- [Skills](https://github.com/Chamouss/no-gold-plating/tree/main/skills): charts, token budgets (earned value management, EVM), root cause, testing, risk, parallel agents, gap analysis, feasibility, closeout
+- [Templates](https://github.com/Chamouss/no-gold-plating/tree/main/templates): charter, WBS, requirements traceability matrix (RTM), RAID log (risks, assumptions, issues, decisions), change log, status report, task board, defect log, risk register, closure

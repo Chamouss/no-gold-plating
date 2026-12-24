@@ -6,7 +6,7 @@ license: MIT
 
 # root-cause-qc
 
-When the circuit breaker trips (the same error three times), stop changing code and start asking why. This skill turns "try another tweak" into one verified fix.
+When the circuit breaker trips (the same error after 3 fix attempts), stop changing code and start asking why. QC stands for quality control: checking the product to find defects. This skill turns "try another tweak" into one verified fix.
 
 ## What to produce
 

@@ -1,6 +1,6 @@
 ---
 name: qa-and-cicd
-description: Picks which tests to run for a given change (unit, smoke, regression, performance, stress, user acceptance), runs the bug-fix test protocol, and sets quality KPIs and OKRs. Use after any code change, before claiming a task is done, before a release or merge, when CI fails, or when the user asks what to test, how to verify a change, or how to measure quality.
+description: Picks which tests to run for a given change (unit, regression, smoke, benchmark, stress, user acceptance), runs the bug-fix protocol (failing test first), and sets quality KPIs and OKRs. Use after any code change, before claiming a task is done, before a release or merge, when CI fails, or when the user asks what to test, how to verify a change, or how to measure quality.
 license: MIT
 ---
 
@@ -19,16 +19,19 @@ Not run: <test level> because <reason>   (only if something was skipped)
 
 ## The testing ladder
 
+This is the same ladder as in `AGENTS.md`, with the reason for each rung. Use the project's own test commands.
+
 | You just... | Run | Why |
 | :--- | :--- | :--- |
-| Added or edited a function, class, or module | **Unit** tests for it | Proves the piece works alone |
-| Built or merged | **Smoke** test | Proves it starts and the main paths work |
-| Fixed a bug, refactored, or changed a feature | **Regression** suite for the touched area | Proves you did not break what worked |
-| Changed an API, a query, or a heavy UI | **Performance** check, before and after | Catches slowdowns early |
-| Are about to launch a critical service | **Stress** test (ask first, it can be costly) | Finds the breaking point |
-| Are about to sign off | **UAT** (user acceptance testing) | The human checks it against the charter |
+| Made any edit | **Unit** tests for the code you touched, plus lint and type check if the project has them | Proves the piece works alone |
+| Fixed a bug | A test that **fails before** the fix and passes after, then the **regression** tests for that area | Proves the fix is real and nothing else broke |
+| Added a feature or refactored | **Regression** tests for the touched area | Proves you did not break what worked |
+| Changed a dependency, the build, or merged | **Smoke** test: it builds, starts, and the main path works | Catches "it does not even start" |
+| Changed an API, a query, or a hot path | The project's **benchmark**, before and after, if it has one | Catches slowdowns early |
+| Are about to launch a critical service | **Stress** test (ask first: it can be costly) | Finds the breaking point |
+| Are about to sign off | **UAT** (user acceptance testing) | The human checks it against the acceptance criteria |
 
-Climb only as high as the change needs. Each row includes the rows above it that apply.
+Run every row that matches the change, and no more. Most changes match one or two rows.
 
 ## Bug fix protocol
 
@@ -48,14 +51,15 @@ An agent can verify. Only the human can validate.
 ## Never, without asking first
 
 - skip, delete, or `.skip()` a failing test to get green
-- loosen an assertion so it passes
-- disable a lint rule, type check, or CI step
+- loosen an assertion, or change what a test expects, so it passes (unless the task changes that behavior)
+- disable a lint rule, type check, or CI step, including inline ignores such as `# type: ignore`
+- special-case the code so one test passes
 
 Each of these is a change gate trigger. Also never report a task as done with tests not run, unless you say so plainly and why.
 
 ## KPIs and OKRs
 
-Pair one outcome goal (OKR) with numbers you can measure (KPIs). Only set targets the human agrees to.
+An OKR (objective and key results) is one outcome goal with a few measurable results. A KPI (key performance indicator) is a number you track over time. Pair them, and only set targets the human agrees to.
 
 ```text
 Objective: releases stop breaking checkout

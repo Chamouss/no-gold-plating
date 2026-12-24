@@ -29,7 +29,7 @@ The things the agent will be tempted to do. Name them.
 
 ## Constraints
 
-- Budget (BAC): <tokens, time, or dollars>
+- Budget at completion (BAC): <tokens, time, or dollars>
 - Deadline: <YYYY-MM-DD or none>
 - <platforms, performance limits, anything else that must hold>
 

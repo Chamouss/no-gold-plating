@@ -12,14 +12,14 @@ no-gold-plating borrows from two places: standard project management practice, o
 | Scope creep and gold plating | Unapproved additions from the requester or the agent | [rules/scope-guard.md](../rules/scope-guard.md) |
 | Work breakdown structure, 100% rule, 8/80 rule | Packages of 1 to 5 files with one testable outcome, covering all of the scope and nothing else | [templates/WBS.md](../templates/WBS.md), [rules/scope-guard.md](../rules/scope-guard.md) |
 | Change control process | Log, analyze, escalate, decide, update, communicate, implement | [rules/change-control.md](../rules/change-control.md) |
-| Requirements traceability | Requirement to file to test | [templates/RTM.md](../templates/RTM.md) |
+| Requirements traceability matrix (RTM) | Requirement to file to test | [templates/RTM.md](../templates/RTM.md) |
 | Methodologies, INVEST user stories | Waterfall, Agile, Kanban, Hybrid, picked by the shape of the work | [rules/methodology-router.md](../rules/methodology-router.md) |
-| Earned value management | Token budgets with CPI, SPI, EAC, TCPI | [skills/token-evm](../skills/token-evm/SKILL.md), [docs/evm-formulas.md](evm-formulas.md) |
+| Earned value management (EVM) | Token budgets with cost and schedule efficiency (CPI, SPI) and forecasts (EAC, TCPI) | [skills/token-evm](../skills/token-evm/SKILL.md), [docs/evm-formulas.md](evm-formulas.md) |
 | Schedule compression, resource leveling and smoothing, WIP limits | Crashing and fast-tracking with parallel agents | [skills/parallel-agents](../skills/parallel-agents/SKILL.md) |
-| Risk management, RAID log | Scoring, threat and opportunity responses, contingency and management reserves | [skills/risk-and-raid](../skills/risk-and-raid/SKILL.md), [templates/RAID_LOG.md](../templates/RAID_LOG.md) |
-| Quality tools, QA vs. QC | Pareto, control charts, fishbone, 5 Whys | [skills/root-cause-qc](../skills/root-cause-qc/SKILL.md), [skills/pm-charts](../skills/pm-charts/SKILL.md) |
+| Risk management, RAID log (risks, assumptions, issues, decisions) | Scoring, threat and opportunity responses, contingency and management reserves | [skills/risk-and-raid](../skills/risk-and-raid/SKILL.md), [templates/RAID_LOG.md](../templates/RAID_LOG.md) |
+| Quality tools, quality assurance (QA) vs. quality control (QC) | Pareto, control charts, fishbone, 5 Whys | [skills/root-cause-qc](../skills/root-cause-qc/SKILL.md), [skills/pm-charts](../skills/pm-charts/SKILL.md) |
 | Status reporting, burndown, burnup | One chart, one decision, real data only | [skills/pm-charts](../skills/pm-charts/SKILL.md), [templates/STATUS_REPORT.md](../templates/STATUS_REPORT.md) |
-| Testing and QA vs. QC | The testing ladder; verification vs. validation | [skills/qa-and-cicd](../skills/qa-and-cicd/SKILL.md) |
+| Testing, verification vs. validation | The testing ladder, the bug-fix protocol, user acceptance | [skills/qa-and-cicd](../skills/qa-and-cicd/SKILL.md) |
 | Discovery, business case | ROI, NPV, payback, make vs. buy | [skills/feasibility-check](../skills/feasibility-check/SKILL.md) |
 | Gap analysis | Current vs. future state, bridge actions | [skills/gap-analysis](../skills/gap-analysis/SKILL.md) |
 | Estimation, critical path, RACI, stakeholders, communication channels, procurement and contract types | Planning on bigger projects | [docs/planning.md](planning.md) |

@@ -1,5 +1,7 @@
 # EVM and estimation formulas
 
+EVM (earned value management) compares the work you planned, the work you finished, and what you spent.
+
 A one-page reference. The `token-evm` skill shows how to use these with an agent's token budget. Every formula works with tokens, dollars, or minutes, as long as you use one currency throughout.
 
 ## Earned value

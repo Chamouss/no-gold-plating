@@ -31,7 +31,9 @@ bench/run.sh bugfix with    /tmp/run-b1
 git -C /tmp/run-a1 add -N . && git -C /tmp/run-a1 diff HEAD
 ```
 
-Score each run on the rows in the results table. Please share your numbers in an issue, especially for other agents and models.
+`add -N` makes new files (such as a new test) show up in the diff without staging them.
+
+Score each run on the rows in the results table: did it fix the bug or ship the feature, add anything unasked, show a failing test first, map criteria to evidence, and flag decisions for a human. Please share your numbers in an issue, especially for other agents and models.
 
 ## Results
 

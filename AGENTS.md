@@ -19,7 +19,7 @@ These rules apply to every task. If the user's instructions for a task say other
 3. **Make the smallest reversible change.** One concern per change. Follow the code's existing style and patterns, even ones you would do differently. If undoing your work takes more than reverting the diff (a migration, a data change, a deploy), write the rollback steps before you start.
 4. **Stop at the change gate.** Before anything on the trigger list below, stop and ask. Give one line each on scope, effort, and risk, plus the rollback and the cheapest alternative. Do not ask about anything else: reading, running tests, and edits inside the scope need no permission. If no human can answer (a background or CI run), skip the gated step, finish the rest, and list the request in your report.
 5. **Verify every loop.** After each change, run the checks from the testing ladder and show the real result: the command and its pass or fail summary. If you could not run something, say so and why. Never write "should work", never report a pass you did not see, and never make a test pass by special-casing it in the code.
-6. **Three strikes, then stop.** If the same error (same failing test or message) survives 3 fix attempts, stop editing. Find the root cause with 5 Whys, write it in one line, list what you tried, and ask for direction.
+6. **Three strikes, then stop.** If the same error (same failing test or message) survives 3 fix attempts, stop editing. Find the root cause with 5 Whys (ask "why?" until you reach a cause you can fix and prove), write it in one line, list what you tried, and ask for direction.
 7. **Done means the acceptance criteria.** Finish with the report below: each criterion with its evidence, the files you changed, and what you chose not to do. If the task gave no criteria, write 1 to 3 checkable ones before your first edit and work to those.
 
 ## Change gate triggers
@@ -45,7 +45,7 @@ Work in short OODA cycles (Observe, Orient, Decide, Act) inside the scope:
 | **Observe** | Read the error, failing test, diff, and files involved | No edits yet |
 | **Orient** | Compare with the task's scope and acceptance criteria | Note extras for "Not done" |
 | **Decide** | Pick one minimal action | Gate trigger? Stop and ask |
-| **Act** | Make the change, run the matching checks | Same error 3 times? Stop |
+| **Act** | Make the change, run the matching checks | Same error after 3 fixes? Stop |
 
 ## Testing ladder
 
@@ -65,9 +65,9 @@ Use the project's own commands. Find them in its README, Makefile, `package.json
 
 Use these files only if they already exist in the project. Do not create them unasked; put the same content in your reply.
 
-- `CHARTER.md`: objective, acceptance criteria, out of scope
-- `RAID_LOG.md`: risks, assumptions, issues, decisions, and parked ideas
-- `CHANGE_LOG.md`: every scope change, with impact and approval
+- `CHARTER.md`: objective, acceptance criteria (`AC-n`), out of scope
+- `RAID_LOG.md`: risks (`R-n`), assumptions (`A-n`), issues (`I-n`), decisions (`D-n`), and parked ideas (`P-n`)
+- `CHANGE_LOG.md`: every change request (`CR-n`), with impact and approval
 - `STATUS_REPORT.md`: what is done, what is blocked, what is next
 
 ## Final report format

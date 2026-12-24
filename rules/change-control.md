@@ -2,7 +2,7 @@
 
 Scope creep is not one big decision. It is twenty small ones nobody approved. The change gate makes every one of them visible.
 
-Rule 4 in [AGENTS.md](../AGENTS.md) is the short form. This page is the full process, for projects that keep a `CHANGE_LOG.md`.
+Rule 4 in [AGENTS.md](../AGENTS.md) is the short form. This page is the full process, for projects that keep a `CHANGE_LOG.md`. Each change request gets an ID, `CR-n`.
 
 ## The zero gold plating rule
 
@@ -18,9 +18,9 @@ Stop and run the gate before you:
 - change a public API, a database schema, a config format, or the file layout
 - edit a file outside the scope you were given, or more than 5 files in total (tests and files the task named do not count)
 - delete code, tests, or files you did not create in this task
-- change what a test expects (unless the task changes that behavior), or skip, disable, or loosen a test, lint rule, or type check, including inline ignores
+- change what a test expects (unless the task changes that behavior), or skip, disable, or loosen a test, lint rule, or type check, including inline ignores such as `# type: ignore` or `eslint-disable`
 - touch secrets, credentials, or permissions
-- do anything in production, or anything you cannot undo
+- do anything in production, or anything you cannot undo: deleting data, force pushing, rewriting git history
 
 Everything else needs no permission. Do not ask before reading files, running tests, or making edits inside the scope.
 
@@ -43,9 +43,9 @@ flowchart TD
 
 1. **Log it.** Add a row to `CHANGE_LOG.md` (or your reply): what, why, who asked.
 2. **Analyze impact first.** One line each for scope, effort (time or tokens), and risk. Add schedule and quality when they change. Always before any code.
-3. **Escalate.** Ask the human (usually the sponsor and the change control board in one person). Give the impact, a recommendation, the rollback, and the cheapest alternative.
+3. **Escalate.** Ask the human. On a big team this is a sponsor or a change control board (the group that approves changes); for an agent it is usually one person. Give the impact, a recommendation, the rollback, and the cheapest alternative.
 4. **Approve or reject.** Only the human decides. Silence is not approval.
-5. **Update the baseline.** Change the scope or acceptance criteria in `CHARTER.md`, the `WBS.md`, and the change log status, in whichever of these the project uses.
+5. **Update the baseline** (the approved scope, plan, and budget). Change the scope or acceptance criteria in `CHARTER.md`, the work packages in `WBS.md`, the rows in `RTM.md`, and the status in `CHANGE_LOG.md`, in whichever of these the project uses.
 6. **Communicate.** Tell anyone or any agent whose work this touches.
 7. **Implement and validate.** Make the change with the rollback (backout) plan ready, then run the testing ladder.
 
@@ -54,7 +54,7 @@ flowchart TD
 ## What a good escalation looks like
 
 ```text
-Change request CR-003: add lodash for chunk()
+Change request CR-3: add lodash for chunk()
 Impact: scope +1 runtime dependency; effort ~5 min; risk: new supply chain surface
 Recommendation: reject; a 4-line helper in src/paginate.ts does the same
 Rollback if approved: git revert <sha>, then reinstall

@@ -6,6 +6,8 @@
 | :--- | :--- | :--- | :--- | :--- |
 | Green / Amber / Red | <approved CRs since last report> | SPI <x> | CPI <x> | <tests passing / total> |
 
+CPI is cost efficiency and SPI is schedule efficiency (earned value divided by actual cost or planned value; see the `token-evm` skill). Below 1 means over budget or behind.
+
 Green: CPI and SPI 0.9 or above, nothing blocked. Amber: either index at least 0.8 but below 0.9, or a risk scored 15 or more. Red: either index below 0.8, or work blocked.
 
 ## Done since last report

@@ -4,7 +4,7 @@ Automate the boring checks so the agent cannot skip them, and build security in 
 
 ## DevOps vs. DevSecOps
 
-- **DevOps:** build, test, and deploy run automatically in CI/CD on every change.
+- **DevOps:** build, test, and deploy run automatically in CI/CD (continuous integration and continuous delivery) on every change.
 - **DevSecOps:** security checks run in the same pipeline, early and every time: secret scanning, dependency audit, least privilege, and data classification.
 
 ## Security by default
@@ -12,7 +12,7 @@ Automate the boring checks so the agent cannot skip them, and build security in 
 An agent must never:
 
 - commit secrets, tokens, `.env` files, or private keys
-- widen permissions (IAM roles, file modes, CORS, firewall rules) without the change gate
+- widen permissions (cloud IAM roles, file modes, CORS rules, firewall rules) without the change gate
 - disable or skip a security check to make CI green
 - propose a dependency without checking that it is maintained, widely used, and spelled right (typosquatted packages are a real attack)
 

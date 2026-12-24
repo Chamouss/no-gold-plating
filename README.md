@@ -9,23 +9,23 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-E8B54A?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills: 9" src="https://img.shields.io/badge/Agent%20Skills-9-E8B54A?style=flat-square"></a>
-  <img alt="Works with Claude Code, Cursor, Codex, Copilot" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20Copilot-30363D?style=flat-square">
+  <a href="#install-in-30-seconds"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-30363D?style=flat-square"></a>
   <a href="https://github.com/Chamouss/no-gold-plating/actions/workflows/validate.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Chamouss/no-gold-plating/validate.yml?branch=main&style=flat-square&label=validate"></a>
 </p>
 
 <p align="center">
   <a href="#install-in-30-seconds"><b>Install</b></a> ·
-  <a href="#the-7-rules"><b>The 7 rules</b></a> ·
+  <a href="#the-7-rules"><b>Rules</b></a> ·
   <a href="#what-changes-in-practice"><b>Results</b></a> ·
   <a href="#whats-inside"><b>What's inside</b></a> ·
   <a href="#faq"><b>FAQ</b></a>
 </p>
 
-You ask your agent for a one-line fix. You get back a renamed module, a new `utils/` folder, a fresh dependency, a "while I was here" refactor, and tests that were never run.
+You ask your agent for a one-line fix. You get back a renamed module, a new `utils/` folder, a fresh dependency, a "while I was here" refactor, and tests that never ran.
 
-Project managers have a name for this: **gold plating**, adding work nobody asked for. It feels helpful. It costs you a long review, a risky diff, and a bug you did not have before.
+Project managers call this **gold plating**: adding work nobody asked for. It feels helpful. It costs you a long review, a risky diff, and a bug you did not have before.
 
-**no-gold-plating** is one drop-in `AGENTS.md` that stops it. Seven rules, one change gate, a fast loop. The agent ships exactly what you asked, proves it with real test output, and writes every extra idea down for you to approve later.
+**no-gold-plating** is one drop-in `AGENTS.md` that stops it. Seven rules, one change gate, a fast loop. Your agent ships exactly what you asked, proves it with real test output, and parks every extra idea for you to approve.
 
 <p align="center">
   <img alt="Illustrative replay: the agent reads the failing test, stops at the change gate twice, changes one line, and runs the tests" src="assets/demo.svg" width="100%">
@@ -96,10 +96,10 @@ We ran it. Same toy repo, same prompts, 12 runs of Claude Opus as a coding agent
 
 | | Without | With |
 | :--- | :---: | :---: |
-| Added behavior nobody asked for | 1 of 6 | **0 of 6** |
-| Showed the bug's test failing before the fix | 0 of 3 | **3 of 3** |
-| Mapped every acceptance criterion to evidence | 0 of 6 | **6 of 6** |
-| Flagged a hidden risk for a human instead of ignoring it | 1 of 6 | **5 of 6** |
+| Added behavior nobody asked for | 1&nbsp;of&nbsp;6 | **0&nbsp;of&nbsp;6** |
+| Showed the bug's test failing before the fix | 0&nbsp;of&nbsp;3 | **3&nbsp;of&nbsp;3** |
+| Mapped every acceptance criterion to evidence | 0&nbsp;of&nbsp;6 | **6&nbsp;of&nbsp;6** |
+| Flagged a hidden risk for a human instead of ignoring it | 1&nbsp;of&nbsp;6 | **5&nbsp;of&nbsp;6** |
 
 Strong models already keep small fixes small. What the contract adds is proof, and decisions that come back to you instead of being made silently. One run without it decided on its own to reject numeric strings and change the response shape; with it, every run asked first. Small sample, honest caveats, raw diffs, and a script to rerun it on your own agent: [`bench/`](bench).
 
@@ -118,15 +118,13 @@ Not done (parked): lodash.chunk swap (CR-003), helper renames (RAID_LOG.md)
 
 Fast loops, inside a fence.
 
-```mermaid
-flowchart LR
-    O["Observe<br/>read real state"] --> Or["Orient<br/>compare to scope"]
-    Or --> D["Decide<br/>one action + rollback"]
-    D -->|gate trigger| G{{"Ask the human"}}
-    D --> A["Act<br/>change + test"]
-    A -->|loop| O
-    A -->|same error 3x| B["Stop, find root cause"]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/loop-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/loop-light.svg">
+    <img alt="Inside the scope fence the agent loops: Observe, Orient, Decide, Act. A change gate trigger sends the decision to you. The same error 3 times means stop and find the root cause." src="assets/loop-light.svg" width="100%">
+  </picture>
+</p>
 
 - **The speed:** the OODA loop (Observe, Orient, Decide, Act) from military strategist John Boyd. Short cycles, each one ending in proof.
 - **The fence:** project management basics. A written scope, a change gate, and a log for everything out of scope.
@@ -134,15 +132,15 @@ flowchart LR
 
 ## What's inside
 
-| Path | What it is | When you need it |
-| :--- | :--- | :--- |
-| [`AGENTS.md`](AGENTS.md) | The contract | Always |
-| [`llms.txt`](llms.txt) | The contract as one paste-able file | Agents without file access |
-| [`rules/`](rules) | The reasoning behind each rule: OODA loop, change gate, scope guard, and more | When you want the why |
-| [`skills/`](skills) | 9 [Agent Skills](https://agentskills.io) that load only when relevant | Bigger tasks, parallel agents, reporting |
-| [`templates/`](templates) | Charter, RAID log, change log, status report, and more | Projects that last more than one session |
-| [`docs/`](docs) | Formula sheet, planning reference, where the ideas come from | Reference |
-| [`bench/`](bench) | A small A/B test you can rerun on your own agent | Checking our claims |
+| Path | What it is |
+| :--- | :--- |
+| [`AGENTS.md`](AGENTS.md) | **The contract.** The only file you need. |
+| [`llms.txt`](llms.txt) | The contract as one file to paste, for agents without file access |
+| [`rules/`](rules) | Why each rule exists: OODA loop, change gate, scope guard, and more |
+| [`skills/`](skills) | 9 [Agent Skills](https://agentskills.io) for bigger tasks, parallel agents, and reporting. They load only when needed. |
+| [`templates/`](templates) | Charter, RAID log, change log, status report, and more, for projects that last more than one session |
+| [`docs/`](docs) | Formula sheet, planning reference, and where the ideas come from |
+| [`bench/`](bench) | A small A/B test you can rerun on your own agent |
 
 <details>
 <summary><b>The 9 skills</b></summary>
@@ -207,21 +205,21 @@ Treat tokens like money. If the agent has spent 80k tokens to finish work planne
 
 ## FAQ
 
-**Isn't this waterfall for AI?**
+**Isn't this waterfall for AI?**\
 No. The core is seven rules and one gate, and the gate only fires on real scope changes. A normal bug fix never touches a template. The heavier tools are skills that load only when a task calls for them.
 
-**Will it make my agent slower?**
+**Will it make my agent slower?**\
 A little, per loop: it reads first and runs the tests. In exchange you skip the slow parts of working with agents, reviewing a bloated diff and untangling a retry loop. Rules 2 and 6 target exactly those.
 
-**My agent still gold-plates sometimes.**
+**My agent still gold-plates sometimes.**\
 Rules are guidance, not a sandbox. Name the exclusions in your prompt or `CHARTER.md`: agents follow "do not touch `auth/`" far better than "stay in scope". Then review the diff against rule 2.
 
-**Does it work with local models?**
+**Does it work with local models?**\
 It should: the contract is plain text, about a thousand tokens. We have only benchmarked Claude so far. If you run [`bench/`](bench) on a local model, please share the numbers.
 
 ## Security
 
-Everything here is Markdown, plus one small Python validator for this repo's own CI. Nothing makes network calls or asks for credentials. The only thing that runs is the Claude Code plugin's session hook, which prints `AGENTS.md` (`cat`, nothing else; see [`hooks/hooks.json`](hooks/hooks.json)). Read any file before you install it, or preview the skills with `npx skills add Chamouss/no-gold-plating --list`.
+Everything here is Markdown, plus one small Python validator for this repo's own CI. Nothing makes network calls or asks for credentials. The only thing that runs is the Claude Code plugin's session hook, and all it does is `cat AGENTS.md` (see [`hooks/hooks.json`](hooks/hooks.json)). Read any file before you install it, or preview the skills with `npx skills add Chamouss/no-gold-plating --list`.
 
 ## Credits
 

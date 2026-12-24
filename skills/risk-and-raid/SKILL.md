@@ -8,6 +8,8 @@ license: MIT
 
 Noticing a problem is useful. Fixing it unasked is gold plating. Logging it is the move.
 
+RAID stands for risks, assumptions, issues, and decisions. This repo adds parked ideas to the same log.
+
 ## What to produce
 
 One row per item in `RAID_LOG.md` (or in your reply if the project has no log), using the IDs below. Tell the human about anything scored 15 or more right away.
@@ -16,7 +18,7 @@ One row per item in `RAID_LOG.md` (or in your reply if the project has no log), 
 
 | It is a | When | ID | Goes in |
 | :--- | :--- | :--- | :--- |
-| **Risk** | It might happen in the future | `R-n` | `RAID_LOG.md` Risks (or `RISK_REGISTER.md` on big projects) |
+| **Risk** | It might happen in the future | `R-n` | `RAID_LOG.md` Risks (or `RISK_REGISTER.md` on large projects) |
 | **Assumption** | You are treating something as true without proof | `A-n` | `RAID_LOG.md` Assumptions |
 | **Issue** | It is happening now and blocks or slows work | `I-n` | `RAID_LOG.md` Issues |
 | **Decision** | The human chose between options | `D-n` | `RAID_LOG.md` Decisions |
@@ -64,7 +66,6 @@ An opportunity outside scope is still a change request. Log it; do not grab it.
 
 Match the columns of the RAID log template (https://github.com/Chamouss/no-gold-plating/blob/main/templates/RAID_LOG.md):
 
-```text
-| ID  | Risk                           | P | I | Score | Trigger    | Response                               | Owner |
-| R-4 | Payment sandbox rate-limits CI | 3 | 4 | 12    | 429 in CI  | Mitigate: mock the client in unit tests | agent |
-```
+| ID | Risk | P (1-5) | I (1-5) | Score | Trigger | Response | Owner |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| R-4 | Payment sandbox rate-limits CI | 3 | 4 | 12 | HTTP 429 in CI | Mitigate: mock the client in unit tests | agent |

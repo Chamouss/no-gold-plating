@@ -1,12 +1,12 @@
 ---
 name: token-evm
-description: Tracks an agent task's budget with earned value management (EVM), using tokens, dollars, or minutes as the currency, and says whether to continue, re-plan, or stop. Use when the user asks if a task is over budget or behind, how many tokens or how much money it will take to finish, whether to keep going, or asks for CV, SV, CPI, SPI, EAC, ETC, VAC, or TCPI.
+description: Tracks an agent task's budget with earned value management (EVM), using tokens, dollars, or minutes as the currency, and says whether to continue, re-plan, or stop. Needs real numbers for the budget, the plan, work done, and spend so far. Use when the user asks if a task is over budget or behind, how many tokens or how much money it will take to finish, whether to keep going, or asks for CV, SV, CPI, SPI, EAC, ETC, VAC, or TCPI.
 license: MIT
 ---
 
 # token-evm
 
-EVM answers two questions with numbers: are we spending faster than we are finishing, and what will it cost to finish. For an agent the currency is tokens, dollars, or minutes. Pick one and use it for every number.
+EVM (earned value management) answers two questions with numbers: are we spending faster than we are finishing, and what will it cost to finish. For an agent the currency is tokens, dollars, or minutes. Pick one and use it for every number.
 
 ## What to produce
 
@@ -65,6 +65,7 @@ TCPI = (100-40)/(100-80) = 60 / 20 = 3.0   needs 3x efficiency: not realistic
 | CPI and SPI both 0.9 or above | Keep going |
 | CPI or SPI between 0.8 and 0.9 | Keep going, name the cause in the report, check again after the next package |
 | CPI below 0.8 | Stop. Check for a retry loop (the circuit breaker) or a bad estimate before spending more |
+| SPI below 0.8 | Tell the human the end date will slip. Offer to cut scope or run packages in parallel (`parallel-agents`) |
 | TCPI above 1.2 | The budget will not hold. Ask the human to cut scope or raise BAC. Raising BAC is a change request |
 | EAC above the human's limit | Stop. Report EAC and the options before spending more |
 
@@ -78,4 +79,4 @@ Status: spending 2x plan and behind; packages 3 to 5 not done
 Action: stop and ask whether to cut package 5 or raise the budget to about 200k
 ```
 
-Full formula list, including the EAC variant for combined cost and schedule pressure: `docs/evm-formulas.md`.
+Full formula list, including the EAC variant for combined cost and schedule pressure: https://github.com/Chamouss/no-gold-plating/blob/main/docs/evm-formulas.md

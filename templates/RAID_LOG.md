@@ -4,7 +4,7 @@ Risks, assumptions, issues, decisions, and parked ideas. If you noticed it and i
 
 ## Risks (might happen)
 
-Score = P x I. 15 to 25: tell the human now. 8 to 14: watch the trigger. 1 to 7: note it.
+Score = P x I (probability and impact, each 1 to 5). 15 to 25: tell the human now. 8 to 14: watch the trigger. 1 to 7: note it.
 
 | ID | Risk | P (1-5) | I (1-5) | Score | Trigger | Response | Owner |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

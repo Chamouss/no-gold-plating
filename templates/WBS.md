@@ -12,7 +12,7 @@ Rules:
 | 1.2 | <...> | AC-1 | <...> | <...> | <...> | <...> | To do |
 | 2.1 | <...> | AC-2 | <...> | <...> | <...> | <...> | To do |
 
-Status: To do, In progress, Done (meets the Definition of Done), Blocked. The Budget column sums to BAC for `token-evm`.
+Status: To do, In progress, Done (meets the Definition of Done), Blocked. The Budget column sums to the budget at completion (BAC) used by the `token-evm` skill.
 
 ## Dependencies
 

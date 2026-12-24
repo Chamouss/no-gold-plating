@@ -15,5 +15,8 @@
     "project-management",
     "ooda"
   ],
-  "icon": ".claude-plugin/icon.png"
+  "icon": ".claude-plugin/icon.png",
+  "network": {
+    "hosts": []
+  }
 }

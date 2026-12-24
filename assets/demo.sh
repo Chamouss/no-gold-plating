@@ -10,8 +10,8 @@ echo
 step 36 Observe "paginate.test.ts:42  expected 10 items, got 9"; d
 step 36 Orient  "scope: src/paginate.ts  " "out of scope: refactors, deps"; d
 step 36 Decide  "change 1 line  " "rollback: git revert"; d
-step 33 Gate    "wants lodash.chunk  " "new dependency: logged CR-003"; d
-step 33 Gate    "wants to rename helpers  " "unrequested: parked in RAID_LOG.md"; d
+step 33 Gate    "lodash.chunk  " "new dependency: logged CR-003"; d
+step 33 Gate    "helper renames  " "unrequested: parked in RAID_LOG.md"; d
 step 36 Act     "src/paginate.ts  +1 -1"; d
 step 32 Verify  "unit 12/12 passed  regression 48/48 passed"; d 1
 echo

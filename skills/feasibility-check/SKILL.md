@@ -1,6 +1,6 @@
 ---
 name: feasibility-check
-description: Runs a quick discovery check before building something new. Produces a one-paragraph business case, reuse vs. buy vs. build, optional ROI, NPV, and payback from real numbers, and a one-line verdict. Use when the user proposes a new feature, tool, or project, asks whether something is worth building, or when the agent is about to write custom code, add a dependency, or adopt a service that might already exist.
+description: Runs a five-minute check before building something new. Produces a one-paragraph business case, a reuse vs. buy vs. build decision, optional ROI, NPV, and payback (only from real numbers), and a four-line verdict. Use when the user proposes a new feature, tool, or project, asks whether something is worth building, or when the agent is about to write custom code, add a dependency, or adopt a service that might already exist.
 license: MIT
 ---
 
@@ -36,10 +36,13 @@ For an outside service, check:
 
 - **SLA:** promised uptime, rate limits, support, deprecation policy.
 - **Lock-in:** how hard it is to leave, and whether you can export your data.
-- **Pricing model as a risk lens:**
-  - Flat-rate plan, like a fixed price contract: the seller carries the cost risk.
-  - Usage pricing, like time and materials: a fixed rate per unit, and you carry the risk of how many units you use.
-  - Paying a contractor their actual costs plus a fee, like cost plus: you carry the cost risk.
+- **Pricing:** who carries the cost risk, using the classic contract types as a lens:
+
+| Pricing | Contract type it resembles | Who carries the cost risk |
+| :--- | :--- | :--- |
+| Flat-rate plan | Firm fixed price | The seller |
+| Usage pricing (a fixed rate per unit) | Time and materials | You, for how many units you use |
+| Their actual costs plus a fee | Cost plus | You, for all of it |
 
 ## Step 3: rough numbers (only with real inputs)
 
@@ -48,6 +51,8 @@ ROI     = (benefit - cost) / cost                         above 0: worth it
 Payback = cost / benefit per period                       shorter is better
 NPV     = sum of benefit_t / (1 + rate)^t, minus cost     above 0: worth it
 ```
+
+ROI is return on investment. Payback is how many periods until the benefit covers the cost. NPV (net present value) discounts future benefits, because money later is worth less than money now; `rate` is the discount rate per period and `t` counts periods from 1.
 
 If the user has not given costs, benefits, or a discount rate, do not invent them. Ask, or skip this step and say so.
 

@@ -17,8 +17,8 @@ A filled `CLOSURE.md` if the project keeps one (template: https://github.com/Cha
 1. **Verify.** Run the tests for every acceptance criterion and show the real output. Verification asks: did we build it right?
 2. **Validate and accept.** Walk the human through each `AC-n` with its evidence. Validation asks: did we build the right thing? Only the human can answer, and only the human signs off. No sign-off, no close.
 3. **Release resources.** Remove temporary branches and worktrees, stop background processes, revoke temporary credentials, cancel trial services, and delete scratch files you created. Do not delete anything you did not create without asking.
-4. **Warranty handoff.** Name the monitoring window (for example 7 to 14 days), what to watch (error rate, a test, a metric), and who acts if it breaks.
-5. **Lessons learned.** Three short lists: keep doing, stop doing, try next time. Include what the circuit breaker (three strikes) or the change gate caught, if anything.
+4. **Warranty handoff.** The warranty is a period of closer watching after release. Name the monitoring window (for example 7 to 14 days), what to watch (error rate, a test, a metric), and who acts if it breaks.
+5. **Lessons learned.** Three short lists: keep doing, stop doing, try next time. Include what the circuit breaker (3 failed fixes) or the change gate caught, if anything.
 6. **Archive.** Make sure `CHARTER.md`, `CHANGE_LOG.md`, `RAID_LOG.md`, and `CLOSURE.md` are committed, if the project uses them. Parked ideas (`P-n`) stay in the log for the next project.
 
 A cancelled project gets closed too. Write down why it stopped, what was learned, and what is safe to delete.

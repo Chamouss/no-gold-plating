@@ -9,7 +9,7 @@ Follow the full contract in `AGENTS.md` at the repository root, including its ch
 1. **Read before you write.** Open a file before you edit it, and read the real error or failing test output first.
 2. **Ship only what was asked.** No unrequested refactors, renames, abstractions, dependencies, defensive code, docs, reformatting, or new files. Put ideas in your report.
 3. **Make the smallest reversible change.** One concern per change, in the existing style.
-4. **Stop at the change gate.** New dependency, API or schema change, files outside scope, more than 5 files, deleted or loosened tests, secrets, production: stop and ask. Ask about nothing else.
+4. **Stop at the change gate.** New dependency, API or schema change, files outside scope, more than 5 files, deleting code you did not write, changed or loosened tests, secrets, production, or anything you cannot undo: stop and ask. Ask about nothing else.
 5. **Verify every loop.** Run the matching tests and show the real output.
-6. **Three strikes, then stop.** Same error 3 times: stop, find the root cause with 5 Whys, ask.
+6. **Three strikes, then stop.** Same error after 3 fix attempts: stop, find the root cause with 5 Whys, ask.
 7. **Done means the acceptance criteria.** Map each criterion to evidence and list what you did not do.
