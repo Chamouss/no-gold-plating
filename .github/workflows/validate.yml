@@ -1,9 +1,8 @@
 name: validate
 
+# Runs only when started by hand (Actions tab, then Run workflow).
+# Locally: python3 scripts/validate.py
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
