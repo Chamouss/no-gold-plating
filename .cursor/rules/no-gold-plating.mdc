@@ -1,0 +1,14 @@
+---
+description: no-gold-plating contract. Ship only what was asked, stop at the change gate, verify every loop.
+alwaysApply: true
+---
+
+Follow the full contract in `AGENTS.md` at the repository root. The short version:
+
+1. **Read before you write.** Read the failing test, log, and diff before any edit.
+2. **Ship only what was asked.** No unrequested refactors, renames, abstractions, files, or dependencies. Park ideas in `RAID_LOG.md`.
+3. **Make the smallest reversible change.** One concern per change, with a rollback plan.
+4. **Stop at the change gate.** New dependency, API or schema change, files outside scope, more than 5 files, deleted tests: stop and ask.
+5. **Verify every loop.** Run the matching tests and show the real output.
+6. **Three strikes, then stop.** Same error 3 times: stop, run 5 Whys, ask.
+7. **Done means the acceptance criteria.** Map each criterion to evidence and list what you did not do.

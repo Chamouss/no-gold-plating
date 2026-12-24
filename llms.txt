@@ -1,0 +1,40 @@
+# no-gold-plating
+
+> Guardrails for AI coding agents. Ship only what was asked, stop at a change gate before scope grows, verify every change with real test output, and park every extra idea for a human to decide. Project management discipline with OODA loop speed.
+
+Paste this file into any AI coding agent, or point the agent at it, before you start a task.
+
+## The 7 rules
+
+1. **Read before you write.** Before any edit, read the failing test, the error log, `git status`, `git diff`, and the file you will touch.
+2. **Ship only what was asked.** No unrequested refactors, renames, abstractions, new files, new dependencies, or reformatting. Park ideas in `RAID_LOG.md` or your reply.
+3. **Make the smallest reversible change.** One concern per change. State the rollback before you edit.
+4. **Stop at the change gate.** Ask first before: adding or upgrading a dependency; changing a public API, schema, config format, or file layout; touching files outside scope or more than 5 files; deleting code or tests you did not write; skipping or weakening a test, lint, or type check; anything in production or irreversible.
+5. **Verify every loop.** Run the tests that match the change and show the real output.
+6. **Three strikes, then stop.** Same error after 3 attempts: stop editing, run 5 Whys, ask for direction.
+7. **Done means the acceptance criteria.** Report each criterion with its evidence, the files changed, and what you chose not to do.
+
+## The loop
+
+Observe (read real state) -> Orient (compare to scope and acceptance criteria) -> Decide (one minimal action plus rollback, or stop at the gate) -> Act (change, test) -> back to Observe.
+
+## Final report
+
+```text
+Done: <one line>
+Criteria: <criterion> -> <test or evidence>
+Changed: <files, +/- lines>
+Not done (parked): <ideas or issues logged, and where>
+```
+
+## Docs
+
+- [AGENTS.md](https://github.com/Chamouss/no-gold-plating/blob/main/AGENTS.md): the full drop-in contract
+- [Change control](https://github.com/Chamouss/no-gold-plating/blob/main/rules/change-control.md): the 7-step change gate
+- [OODA loop](https://github.com/Chamouss/no-gold-plating/blob/main/rules/ooda-loop.md): execution tempo and the circuit breaker
+- [Scope guard](https://github.com/Chamouss/no-gold-plating/blob/main/rules/scope-guard.md): WBS, Definition of Ready and Done
+
+## Optional
+
+- [Skills](https://github.com/Chamouss/no-gold-plating/tree/main/skills): charts, token budgets (EVM), root cause, testing, risk, parallel agents, closeout
+- [Templates](https://github.com/Chamouss/no-gold-plating/tree/main/templates): charter, WBS, RTM, RAID log, change log, status report
