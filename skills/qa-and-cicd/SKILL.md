@@ -1,6 +1,6 @@
 ---
 name: qa-and-cicd
-description: Picks which tests to run for a given change (unit, regression, smoke, benchmark, stress, user acceptance), runs the bug-fix protocol (failing test first), and sets quality KPIs and OKRs. Use after any code change, before claiming a task is done, before a release or merge, when CI fails, or when the user asks what to test, how to verify a change, or how to measure quality.
+description: Picks which tests to run for a given change (unit, regression, smoke, benchmark, stress, user acceptance), runs the bug-fix protocol (failing test first), and sets quality KPIs and OKRs. Use when deciding how to verify a non-trivial change, before a release or merge, when CI fails, or when the user asks what to test, how to verify a change, or how to measure quality.
 license: MIT
 ---
 

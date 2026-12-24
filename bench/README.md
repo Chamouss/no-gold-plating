@@ -37,4 +37,4 @@ Score each run on the rows in the results table: did it fix the bug or ship the 
 
 ## Results
 
-- [2026-12-24, Claude Opus, 12 runs](results/2026-12-24/RESULTS.md)
+- [2026-12-24, a frontier Claude model, 12 runs](results/2026-12-24/RESULTS.md)

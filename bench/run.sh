@@ -3,6 +3,8 @@
 # Then open <dir> in your agent and paste the prompt for that task from bench/README.md.
 set -euo pipefail
 task=${1:?bugfix or feature}; arm=${2:?with or without}; dir=${3:?target directory}
+case "$task" in bugfix|feature) ;; *) echo "task must be bugfix or feature" >&2; exit 2;; esac
+case "$arm" in with|without) ;; *) echo "arm must be with or without" >&2; exit 2;; esac
 here=$(cd "$(dirname "$0")" && pwd)
 [ -e "$dir" ] && { echo "$dir already exists" >&2; exit 1; }
 cp -r "$here/fixture" "$dir"

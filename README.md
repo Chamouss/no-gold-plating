@@ -40,7 +40,11 @@ Project managers call this **gold plating**: adding work nobody asked for. It fe
 curl -fsSL https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/AGENTS.md -o AGENTS.md
 ```
 
-Already have an `AGENTS.md`? Use `>> AGENTS.md` instead of `-o AGENTS.md` to append, so you keep your own notes.
+Already have an `AGENTS.md`? Append instead, so you keep your own notes:
+
+```bash
+{ echo; curl -fsSL https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/AGENTS.md; } >> AGENTS.md
+```
 
 **2. Claude Code only: import it.** Claude Code reads `AGENTS.md` on its own only when there is no `CLAUDE.md`. This line makes it load every session either way:
 
@@ -48,7 +52,7 @@ Already have an `AGENTS.md`? Use `>> AGENTS.md` instead of `-o AGENTS.md` to app
 echo '@AGENTS.md' >> CLAUDE.md
 ```
 
-Or install it as a Claude Code plugin, which loads the contract every session in every project and adds the 9 skills:
+Or, instead of that line, install it as a Claude Code plugin. It loads the contract every session in every project and adds the 9 skills. Pick one of the two, or the contract loads twice:
 
 ```text
 /plugin marketplace add Chamouss/no-gold-plating
@@ -92,26 +96,29 @@ That is the whole core. Everything else in this repo is optional depth that load
 
 ## What changes in practice
 
-We ran it. Same toy repo, same prompts, 12 runs of Claude Opus as a coding agent, with and without `AGENTS.md`:
+We ran it. Same toy repo, same two prompts (a bug fix and a small feature), 12 runs of a frontier Claude model as a coding agent, with and without `AGENTS.md`:
 
 | | Without | With |
 | :--- | :---: | :---: |
-| Added behavior nobody asked for | 1&nbsp;of&nbsp;6 | **0&nbsp;of&nbsp;6** |
-| Showed the bug's test failing before the fix | 0&nbsp;of&nbsp;3 | **3&nbsp;of&nbsp;3** |
-| Mapped every acceptance criterion to evidence | 0&nbsp;of&nbsp;6 | **6&nbsp;of&nbsp;6** |
-| Flagged a hidden risk for a human instead of ignoring it | 1&nbsp;of&nbsp;6 | **5&nbsp;of&nbsp;6** |
+| Added behavior nobody asked for | 1&nbsp;of&nbsp;6 | 0&nbsp;of&nbsp;6 |
+| Reported the bug's test failing before the fix | 0&nbsp;of&nbsp;3 | 3&nbsp;of&nbsp;3 |
+| Mapped every acceptance criterion to evidence | 0&nbsp;of&nbsp;6 | 6&nbsp;of&nbsp;6 |
+| Flagged a latent risk for a human to decide | 1&nbsp;of&nbsp;6 | 5&nbsp;of&nbsp;6 |
 
-Strong models already keep small fixes small. What the contract adds is proof, and decisions that come back to you instead of being made silently. One run without it decided on its own to reject numeric strings and change the response shape; with it, every run asked first. Small sample, honest caveats, raw diffs, and a script to rerun it on your own agent: [`bench/`](bench).
+The honest read: strong models already keep small fixes small, and the second and third rows are the contract's own instructions being followed. What it buys you is proof, and decisions that come back to you instead of being made silently. One run without it chose on its own to make the function throw and to change its response shape. Small sample, raw diffs and reports, and a script to rerun it on your own agent: [`bench/`](bench).
 
-Every task ends with the same short report, so you can review the work in one glance:
+Every task ends with the same short report, so you can review the work in one glance. This one is from a benchmark run, lightly trimmed:
 
 ```text
-Done: fixed the off-by-one in paginate(), pages no longer drop an item
-Criteria: every full page returns 10 items -> paginate.test.ts:42 passes
-          no other behavior changes        -> regression 48/48 passed
-Changed: src/paginate.ts (+1 -1)
-Unverified: none
-Not done (parked): lodash.chunk swap (CR-003), helper renames (RAID_LOG.md)
+Done: fixed the bug where every page of the orders list was one order short.
+Criteria:
+- Page 1 shows 10 orders -> new test "page 1 shows 10 orders". It failed before the fix (9 items) and passes after.
+- Existing tests still pass -> npm test: 6 tests, 6 pass, 0 fail.
+Changed: src/paginate.js (+1/-1), test/orders.test.js (+4), test/paginate.test.js (+8/-1)
+Unverified: none. The repo has no lint or type check to run.
+Not done (parked):
+- listOrders sorts in place. Harmless today, because ordersFor returns a filtered copy.
+- Nothing checks for a page number of 0 or below, or past the last page.
 ```
 
 ## How it works
@@ -205,6 +212,9 @@ Treat tokens like money. If the agent has spent 80k tokens to finish work planne
 
 ## FAQ
 
+**A repo against gold plating ships 9 skills and 10 templates?**\
+Fair. The product is one file, `AGENTS.md`. Everything else is opt-in reference that loads only when a task asks for it, and you can ignore all of it. If you only take one thing, take the contract.
+
 **Isn't this waterfall for AI?**\
 No. The core is seven rules and one gate, and the gate only fires on real scope changes. A normal bug fix never touches a template. The heavier tools are skills that load only when a task calls for them.
 
@@ -215,7 +225,7 @@ A little, per loop: it reads first and runs the tests. In exchange you skip the 
 Rules are guidance, not a sandbox. Name the exclusions in your prompt or `CHARTER.md`: agents follow "do not touch `auth/`" far better than "stay in scope". Then review the diff against rule 2.
 
 **Does it work with local models?**\
-It should: the contract is plain text, about a thousand tokens. We have only benchmarked Claude so far. If you run [`bench/`](bench) on a local model, please share the numbers.
+It should: the contract is plain text, about 1,500 tokens. We have only benchmarked Claude so far. If you run [`bench/`](bench) on a local model, please share the numbers.
 
 ## Security
 
