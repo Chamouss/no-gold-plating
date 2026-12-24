@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="no-gold-plating: your AI agent did more than you asked. That's the bug." src="assets/hero-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
+    <img alt="no-gold-plating: your AI agent did more than you asked. That's the bug." src="assets/hero-dark.png" width="100%">
   </picture>
 </p>
 
@@ -10,7 +10,6 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-E8B54A?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills: 9" src="https://img.shields.io/badge/Agent%20Skills-9-E8B54A?style=flat-square"></a>
   <a href="#install-in-30-seconds"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-30363D?style=flat-square"></a>
-  <a href="https://github.com/Chamouss/no-gold-plating/actions/workflows/validate.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Chamouss/no-gold-plating/validate.yml?branch=main&style=flat-square&label=validate"></a>
 </p>
 
 <p align="center">
@@ -28,7 +27,7 @@ Project managers call this **gold plating**: adding work nobody asked for. It fe
 **no-gold-plating** is one drop-in `AGENTS.md` that stops it. Seven rules, one change gate, a fast loop. Your agent ships exactly what you asked, proves it with real test output, and parks every extra idea for you to approve.
 
 <p align="center">
-  <img alt="Illustrative replay: the agent reads the failing test, stops at the change gate twice, changes one line, and runs the tests" src="assets/demo.svg" width="100%">
+  <img alt="Illustrative replay: the agent reads the failing test, stops at the change gate twice, changes one line, and runs the tests" src="assets/demo.gif" width="100%">
 </p>
 <p align="center"><sub>Illustrative replay, not a recording. Source: <a href="assets/demo.sh"><code>assets/demo.sh</code></a></sub></p>
 
@@ -127,9 +126,9 @@ Fast loops, inside a fence.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/loop-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/loop-light.svg">
-    <img alt="Inside the scope fence the agent loops: Observe, Orient, Decide, Act. A change gate trigger sends the decision to you. The same error after 3 fixes means stop and find the root cause." src="assets/loop-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/loop-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/loop-light.png">
+    <img alt="Inside the scope fence the agent loops: Observe, Orient, Decide, Act. A change gate trigger sends the decision to you. The same error after 3 fixes means stop and find the root cause." src="assets/loop-dark.png" width="100%">
   </picture>
 </p>
 
