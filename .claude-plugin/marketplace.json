@@ -1,0 +1,12 @@
+{
+  "name": "no-gold-plating",
+  "description": "Guardrails that stop AI coding agents from doing more than you asked.",
+  "owner": { "name": "Thesubercorp" },
+  "plugins": [
+    {
+      "name": "no-gold-plating",
+      "source": "./",
+      "description": "The 7-rule contract, loaded every session, plus 9 project skills (charts, token budgets, root cause, testing, risk, parallel agents, closeout)."
+    }
+  ]
+}

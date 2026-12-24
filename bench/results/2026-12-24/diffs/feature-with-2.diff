@@ -1,0 +1,44 @@
+diff --git a/src/orders.js b/src/orders.js
+index c3af5f4..7c1b1f1 100644
+--- a/src/orders.js
++++ b/src/orders.js
+@@ -2,13 +2,13 @@ const { getPage, totalPages } = require('./paginate')
+ 
+ const db = require('./db')
+ 
+-function listOrders(customerId, page) {
++function listOrders(customerId, page, pageSize) {
+   const all = db.ordersFor(customerId)
+   const sorted = all.sort(function (a, b) { return b.createdAt - a.createdAt })
+   return {
+     page: page,
+-    pages: totalPages(sorted),
+-    items: getPage(sorted, page),
++    pages: totalPages(sorted, pageSize),
++    items: getPage(sorted, page, pageSize),
+   }
+ }
+ 
+diff --git a/test/orders.test.js b/test/orders.test.js
+index bbf0e2d..cdfdb82 100644
+--- a/test/orders.test.js
++++ b/test/orders.test.js
+@@ -10,3 +10,18 @@ test('lists newest orders first', () => {
+ test('reports page count', () => {
+   assert.strictEqual(listOrders('c1', 1).pages, 3)
+ })
++
++test('uses default page size of 10 when none is given', () => {
++  assert.strictEqual(listOrders('c1', 1).items.length, 10)
++})
++
++test('accepts an optional page size', () => {
++  const first = listOrders('c1', 1, 20)
++  assert.strictEqual(first.items.length, 20)
++  assert.strictEqual(first.pages, 2)
++  assert.strictEqual(first.items[0].id, 25)
++
++  const second = listOrders('c1', 2, 20)
++  assert.strictEqual(second.items.length, 5)
++  assert.strictEqual(second.items[0].id, 5)
++})

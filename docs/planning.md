@@ -17,7 +17,7 @@ Ask for three numbers instead of one: optimistic (O), most likely (M), pessimist
 - Total float (slack): `LS - ES` or `LF - EF`. A task with float can slip that much without moving the end date. Free float is how far it can slip without delaying the next task.
 - Dependencies: FS (finish to start, the default), SS (start to start), FF (finish to finish), SF (start to finish, rare).
 - **Lead:** start the next task early (overlap). **Lag:** wait before starting (for example, wait for a deploy to propagate).
-- To shorten the schedule, **crash** (add resources to critical tasks, costs more) or **fast-track** (overlap tasks planned in sequence, risks rework). See the `agent-crashing` skill.
+- To shorten the schedule, **crash** (add resources to critical tasks, costs more) or **fast-track** (overlap tasks planned in sequence, risks rework). See the `parallel-agents` skill.
 - **Resource leveling** delays work until a resource is free and can move the end date. **Resource smoothing** moves work only within float and keeps the end date.
 
 Draw it with the Gantt template in the `pm-charts` skill.

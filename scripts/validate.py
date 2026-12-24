@@ -65,7 +65,11 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
         if not sep:
             return None
         current = key.strip()
-        fields[current] = value.strip().strip('"').strip("'")
+        value = value.strip()
+        quoted = len(value) >= 2 and value[0] == value[-1] and value[0] in "'\""
+        if value and not quoted and (": " in value or " #" in value or value[0] in "[]{}&*!|>%@`'\""):
+            raise ValueError(f"'{current}' needs quotes: YAML cannot parse an unquoted value containing ': ' or ' #' or starting with a special character")
+        fields[current] = value[1:-1] if quoted else value
     return fields
 
 
@@ -79,7 +83,11 @@ def check_skills() -> None:
             fail(d, "missing SKILL.md")
             continue
         text = f.read_text(encoding="utf-8")
-        fm = parse_frontmatter(text)
+        try:
+            fm = parse_frontmatter(text)
+        except ValueError as e:
+            fail(f, str(e))
+            continue
         if fm is None:
             fail(f, "missing or malformed YAML frontmatter")
             continue
@@ -127,18 +135,41 @@ def check_rules_in_sync() -> None:
             fail(p, f"rule titles differ from AGENTS.md: {got}")
 
 
+def slugs(path: Path) -> set[str]:
+    """GitHub-style heading anchors for a Markdown file."""
+    out: set[str] = set()
+    seen: dict[str, int] = {}
+    text = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8"), flags=re.S)
+    for h in re.findall(r"^#{1,6}\s+(.+?)\s*#*$", text, flags=re.M):
+        h = re.sub(r"[`*_]|<[^>]+>", "", h)
+        h = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", h)
+        slug = re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-")
+        n = seen.get(slug, 0)
+        seen[slug] = n + 1
+        out.add(slug if n == 0 else f"{slug}-{n}")
+    return out
+
+
+def check_anchor(f: Path, target_file: Path, anchor: str, raw: str) -> None:
+    if target_file.suffix in (".md", ".mdc") and target_file.is_file() and anchor not in slugs(target_file):
+        fail(f, f"broken anchor: {raw}")
+
+
 def check_links() -> None:
     for f in repo_files(".md", ".mdc", "llms.txt"):
         text = f.read_text(encoding="utf-8")
         text = re.sub(r"```.*?```", "", text, flags=re.S)  # ignore code blocks
         for target in LINK_RE.findall(text):
-            if re.match(r"^[a-z]+:", target) or target.startswith("#"):
+            if re.match(r"^[a-z]+:", target):
                 continue
-            path = target.split("#", 1)[0]
-            if not path:
-                continue
-            if not (f.parent / path).resolve().exists():
+            path, _, anchor = target.partition("#")
+            dest = (f.parent / path).resolve() if path else f
+            if not dest.exists():
                 fail(f, f"broken link: {target}")
+            elif anchor:
+                check_anchor(f, dest, anchor, target)
+        for anchor in re.findall(r'href="#([^"]+)"', text):
+            check_anchor(f, f, anchor, "#" + anchor)
         for src in re.findall(r'(?:src|srcset)="([^"]+)"', text):
             if not re.match(r"^[a-z]+:", src) and not (f.parent / src).resolve().exists():
                 fail(f, f"missing image: {src}")

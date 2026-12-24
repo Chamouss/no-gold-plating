@@ -1,10 +1,10 @@
 ---
-name: agent-crashing
+name: parallel-agents
 description: Decides whether and how to run several coding agents in parallel (crashing), overlap dependent steps (fast-tracking), and set WIP limits, using git worktrees and one accountable owner per package. Use when work is behind schedule, when the user asks to parallelize, spawn sub-agents, use multiple agents, or speed up, or when several agents are editing the same codebase and conflicts appear.
 license: MIT
 ---
 
-# agent-crashing
+# parallel-agents
 
 More agents is not automatically faster. Parallel work pays off only when the packages are independent and one owner merges.
 

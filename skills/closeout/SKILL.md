@@ -10,7 +10,7 @@ Most agent tasks end with "Done!" and a wall of text. A real close leaves a reco
 
 ## What to produce
 
-A filled `templates/CLOSURE.md`, or, if the project keeps no files, the closure summary at the bottom of this page in your reply.
+A filled `CLOSURE.md` if the project keeps one (template: https://github.com/Chamouss/no-gold-plating/blob/main/templates/CLOSURE.md), or, if it does not, the closure summary at the bottom of this page in your reply.
 
 ## Steps, in order
 

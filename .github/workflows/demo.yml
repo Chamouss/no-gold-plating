@@ -1,6 +1,7 @@
 name: demo-gif
 
-# Run by hand from the Actions tab to re-record assets/demo.gif from assets/demo.tape.
+# Run by hand from the Actions tab. It records assets/demo.gif from assets/demo.tape
+# for places that cannot show the animated SVG (X, LinkedIn, Slack). Download it from the run.
 on:
   workflow_dispatch:
 
@@ -16,7 +17,7 @@ jobs:
         with:
           path: assets/demo.tape
       - name: Shrink the GIF
-        run: sudo apt-get install -y gifsicle && gifsicle -O3 --lossy=40 assets/demo.gif -o assets/demo.gif && ls -lh assets/demo.gif
+        run: sudo apt-get update -q && sudo apt-get install -y gifsicle && gifsicle -O3 --lossy=40 assets/demo.gif -o assets/demo.gif && ls -lh assets/demo.gif
       - uses: actions/upload-artifact@v4
         with:
           name: demo-gif

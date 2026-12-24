@@ -38,7 +38,7 @@ What the agent needs but does not have:
 ### 3. Utilization and capacity
 
 - Over-allocated: one agent, file, or reviewer is the bottleneck.
-- Under-used: work that could run in parallel is queued (see `agent-crashing`).
+- Under-used: work that could run in parallel is queued (see `parallel-agents`).
 - Context: the task needs more context than fits in one session, so split it.
 
 ## Example

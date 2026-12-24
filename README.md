@@ -16,7 +16,7 @@
 <p align="center">
   <a href="#install-in-30-seconds"><b>Install</b></a> ·
   <a href="#the-7-rules"><b>The 7 rules</b></a> ·
-  <a href="#what-changes-in-practice"><b>Before and after</b></a> ·
+  <a href="#what-changes-in-practice"><b>Results</b></a> ·
   <a href="#whats-inside"><b>What's inside</b></a> ·
   <a href="#faq"><b>FAQ</b></a>
 </p>
@@ -46,6 +46,13 @@ Already have an `AGENTS.md`? Use `>> AGENTS.md` instead of `-o AGENTS.md` to app
 
 ```bash
 echo '@AGENTS.md' >> CLAUDE.md
+```
+
+Or install it as a Claude Code plugin, which loads the contract every session in every project and adds the 9 skills:
+
+```text
+/plugin marketplace add Chamouss/no-gold-plating
+/plugin install no-gold-plating@no-gold-plating
 ```
 
 That's it. Codex, Cursor, and GitHub Copilot read `AGENTS.md` from the repo root with no extra step.
@@ -85,17 +92,16 @@ That is the whole core. Everything else in this repo is optional depth that load
 
 ## What changes in practice
 
-Same prompt, same codebase: *"Fix the off-by-one in pagination."*
+We ran it. Same toy repo, same prompts, 12 runs of Claude Opus as a coding agent, with and without `AGENTS.md`:
 
-| | Without | With no-gold-plating |
+| | Without | With |
 | :--- | :---: | :---: |
-| Files changed | 9 | **1** |
-| New dependencies | 1 | **0**, logged as a change request |
-| Unrequested changes | 6 | **0**, 2 parked in `RAID_LOG.md` |
-| Tests run before "done" | 0 | **60**, unit and regression |
-| Time to review the diff | 15 minutes | **15 seconds** |
+| Added behavior nobody asked for | 1 of 6 | **0 of 6** |
+| Showed the bug's test failing before the fix | 0 of 3 | **3 of 3** |
+| Mapped every acceptance criterion to evidence | 0 of 6 | **6 of 6** |
+| Flagged a hidden risk for a human instead of ignoring it | 1 of 6 | **5 of 6** |
 
-<sub>Illustrative example, not a benchmark. Your numbers will vary.</sub>
+Strong models already keep small fixes small. What the contract adds is proof, and decisions that come back to you instead of being made silently. One run without it decided on its own to reject numeric strings and change the response shape; with it, every run asked first. Small sample, honest caveats, raw diffs, and a script to rerun it on your own agent: [`bench/`](bench).
 
 Every task ends with the same short report, so you can review the work in one glance:
 
@@ -136,6 +142,7 @@ flowchart LR
 | [`skills/`](skills) | 9 [Agent Skills](https://agentskills.io) that load only when relevant | Bigger tasks, parallel agents, reporting |
 | [`templates/`](templates) | Charter, RAID log, change log, status report, and more | Projects that last more than one session |
 | [`docs/`](docs) | Formula sheet, planning reference, where the ideas come from | Reference |
+| [`bench/`](bench) | A small A/B test you can rerun on your own agent | Checking our claims |
 
 <details>
 <summary><b>The 9 skills</b></summary>
@@ -149,7 +156,7 @@ flowchart LR
 | [`root-cause-qc`](skills/root-cause-qc/SKILL.md) | The three-strikes breaker tripped: 5 Whys, fishbone, one verified fix |
 | [`token-evm`](skills/token-evm/SKILL.md) | "Are we over budget?" Earned value math with tokens as the currency |
 | [`risk-and-raid`](skills/risk-and-raid/SKILL.md) | Logging risks, assumptions, issues, decisions, and parked ideas |
-| [`agent-crashing`](skills/agent-crashing/SKILL.md) | Running agents in parallel with worktrees, WIP limits, one owner per package |
+| [`parallel-agents`](skills/parallel-agents/SKILL.md) | Running agents in parallel with worktrees, WIP limits, one owner per package |
 | [`gap-analysis`](skills/gap-analysis/SKILL.md) | Current state vs. future state: features, tooling, capacity |
 | [`feasibility-check`](skills/feasibility-check/SKILL.md) | "Should we build this?" Business case, make vs. buy, ROI |
 | [`closeout`](skills/closeout/SKILL.md) | Sign-off, warranty window, lessons learned, cleanup |
@@ -161,7 +168,7 @@ flowchart LR
 
 <br>
 
-Start with three: [`CHARTER.md`](templates/CHARTER.md) (what done means and what is out of scope), [`RAID_LOG.md`](templates/RAID_LOG.md) (where parked ideas go), and [`CHANGE_LOG.md`](templates/CHANGE_LOG.md) (every scope change, approved or not). `AGENTS.md` looks for them by name, so put them at the repo root:
+Start with three: [`CHARTER.md`](templates/CHARTER.md) (what done means and what is out of scope), [`RAID_LOG.md`](templates/RAID_LOG.md) (risks, assumptions, issues, decisions, and the ideas the agent parked instead of building), and [`CHANGE_LOG.md`](templates/CHANGE_LOG.md) (every scope change, approved or not). `AGENTS.md` looks for them by name, so put them at the repo root:
 
 ```bash
 curl -fsSL -o "#1.md" "https://raw.githubusercontent.com/Chamouss/no-gold-plating/main/templates/{CHARTER,RAID_LOG,CHANGE_LOG}.md"
@@ -204,21 +211,21 @@ Treat tokens like money. If the agent has spent 80k tokens to finish work planne
 No. The core is seven rules and one gate, and the gate only fires on real scope changes. A normal bug fix never touches a template. The heavier tools are skills that load only when a task calls for them.
 
 **Will it make my agent slower?**
-Each loop gets a little more careful. The whole task gets faster, because the biggest time sinks with agents are reviewing bloated diffs and untangling retries. Rules 2 and 6 cut both.
+A little, per loop: it reads first and runs the tests. In exchange you skip the slow parts of working with agents, reviewing a bloated diff and untangling a retry loop. Rules 2 and 6 target exactly those.
 
 **My agent still gold-plates sometimes.**
 Rules are guidance, not a sandbox. Name the exclusions in your prompt or `CHARTER.md`: agents follow "do not touch `auth/`" far better than "stay in scope". Then review the diff against rule 2.
 
 **Does it work with local models?**
-Yes. `llms.txt` is plain text and short enough for small context windows.
+It should: the contract is plain text, about a thousand tokens. We have only benchmarked Claude so far. If you run [`bench/`](bench) on a local model, please share the numbers.
 
 ## Security
 
-Everything here is Markdown, plus one small Python validator for this repo's own CI. Nothing makes network calls, runs on install, or asks for credentials. Read any file before you install it, or preview the skills with `npx skills add Chamouss/no-gold-plating --list`.
+Everything here is Markdown, plus one small Python validator for this repo's own CI. Nothing makes network calls or asks for credentials. The only thing that runs is the Claude Code plugin's session hook, which prints `AGENTS.md` (`cat`, nothing else; see [`hooks/hooks.json`](hooks/hooks.json)). Read any file before you install it, or preview the skills with `npx skills add Chamouss/no-gold-plating --list`.
 
 ## Credits
 
-The ideas come from the project management body of knowledge (the material behind the CompTIA Project+ PK0-005 exam) and John Boyd's OODA loop. See [where the ideas come from](docs/pk0-005-mapping.md). This project is independent and is not affiliated with or endorsed by CompTIA. Project+ is a trademark of CompTIA, Inc.
+The ideas come from the project management body of knowledge (the material behind the CompTIA Project+ PK0-005 exam) and John Boyd's OODA loop. See [where the ideas come from](docs/where-ideas-come-from.md). This project is independent and is not affiliated with or endorsed by CompTIA. Project+ is a trademark of CompTIA, Inc.
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). The one rule for pull requests is the one in the name.
 

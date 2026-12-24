@@ -15,7 +15,7 @@ no-gold-plating borrows from two places: standard project management practice, o
 | Requirements traceability | Requirement to file to test | [templates/RTM.md](../templates/RTM.md) |
 | Methodologies, INVEST user stories | Waterfall, Agile, Kanban, Hybrid, picked by the shape of the work | [rules/methodology-router.md](../rules/methodology-router.md) |
 | Earned value management | Token budgets with CPI, SPI, EAC, TCPI | [skills/token-evm](../skills/token-evm/SKILL.md), [docs/evm-formulas.md](evm-formulas.md) |
-| Schedule compression, resource leveling and smoothing, WIP limits | Crashing and fast-tracking with parallel agents | [skills/agent-crashing](../skills/agent-crashing/SKILL.md) |
+| Schedule compression, resource leveling and smoothing, WIP limits | Crashing and fast-tracking with parallel agents | [skills/parallel-agents](../skills/parallel-agents/SKILL.md) |
 | Risk management, RAID log | Scoring, threat and opportunity responses, contingency and management reserves | [skills/risk-and-raid](../skills/risk-and-raid/SKILL.md), [templates/RAID_LOG.md](../templates/RAID_LOG.md) |
 | Quality tools, QA vs. QC | Pareto, control charts, fishbone, 5 Whys | [skills/root-cause-qc](../skills/root-cause-qc/SKILL.md), [skills/pm-charts](../skills/pm-charts/SKILL.md) |
 | Status reporting, burndown, burnup | One chart, one decision, real data only | [skills/pm-charts](../skills/pm-charts/SKILL.md), [templates/STATUS_REPORT.md](../templates/STATUS_REPORT.md) |

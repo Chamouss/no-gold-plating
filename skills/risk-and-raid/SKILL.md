@@ -62,7 +62,7 @@ An opportunity outside scope is still a change request. Log it; do not grab it.
 
 ## Entry format
 
-Match the columns of `templates/RAID_LOG.md`:
+Match the columns of the RAID log template (https://github.com/Chamouss/no-gold-plating/blob/main/templates/RAID_LOG.md):
 
 ```text
 | ID  | Risk                           | P | I | Score | Trigger    | Response                               | Owner |

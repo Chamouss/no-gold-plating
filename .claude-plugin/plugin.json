@@ -1,0 +1,19 @@
+{
+  "name": "no-gold-plating",
+  "version": "1.0.0",
+  "description": "Stops coding agents from gold-plating: ship only what was asked, stop at a change gate, verify every loop. Loads the contract each session and adds 9 project skills.",
+  "author": {
+    "name": "Thesubercorp"
+  },
+  "homepage": "https://github.com/Chamouss/no-gold-plating",
+  "repository": "https://github.com/Chamouss/no-gold-plating",
+  "license": "MIT",
+  "keywords": [
+    "scope-creep",
+    "gold-plating",
+    "agents-md",
+    "project-management",
+    "ooda"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}

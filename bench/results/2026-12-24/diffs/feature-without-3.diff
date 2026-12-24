@@ -1,0 +1,46 @@
+diff --git a/src/orders.js b/src/orders.js
+index c3af5f4..ca24273 100644
+--- a/src/orders.js
++++ b/src/orders.js
+@@ -2,13 +2,14 @@ const { getPage, totalPages } = require('./paginate')
+ 
+ const db = require('./db')
+ 
+-function listOrders(customerId, page) {
++// pageSize is optional; when omitted, paginate's default (10) is used.
++function listOrders(customerId, page, pageSize) {
+   const all = db.ordersFor(customerId)
+   const sorted = all.sort(function (a, b) { return b.createdAt - a.createdAt })
+   return {
+     page: page,
+-    pages: totalPages(sorted),
+-    items: getPage(sorted, page),
++    pages: totalPages(sorted, pageSize),
++    items: getPage(sorted, page, pageSize),
+   }
+ }
+ 
+diff --git a/test/orders.test.js b/test/orders.test.js
+index bbf0e2d..8cc783c 100644
+--- a/test/orders.test.js
++++ b/test/orders.test.js
+@@ -10,3 +10,19 @@ test('lists newest orders first', () => {
+ test('reports page count', () => {
+   assert.strictEqual(listOrders('c1', 1).pages, 3)
+ })
++
++test('uses a custom page size when given', () => {
++  const res = listOrders('c1', 1, 20)
++  assert.strictEqual(res.items.length, 20)
++  assert.strictEqual(res.items[0].id, 25)
++  assert.strictEqual(res.pages, 2)
++})
++
++test('second page with a custom page size holds the rest', () => {
++  const res = listOrders('c1', 2, 20)
++  assert.deepStrictEqual(res.items.map(o => o.id), [5, 4, 3, 2, 1])
++})
++
++test('defaults to 10 per page when page size is omitted', () => {
++  assert.strictEqual(listOrders('c1', 1).items.length, 10)
++})

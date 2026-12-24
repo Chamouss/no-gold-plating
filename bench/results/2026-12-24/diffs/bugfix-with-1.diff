@@ -1,0 +1,48 @@
+diff --git a/src/paginate.js b/src/paginate.js
+index fc6e4d2..113f888 100644
+--- a/src/paginate.js
++++ b/src/paginate.js
+@@ -7,7 +7,7 @@ function getPage(items, page, pageSize) {
+   if (pageSize == undefined) pageSize = DEFAULT_PAGE_SIZE
+   var start = (page - 1) * pageSize
+   var end = start + pageSize
+-  return items.slice(start, end - 1)
++  return items.slice(start, end)
+ }
+ 
+ function totalPages(items, pageSize) {
+diff --git a/test/orders.test.js b/test/orders.test.js
+index bbf0e2d..27ad697 100644
+--- a/test/orders.test.js
++++ b/test/orders.test.js
+@@ -10,3 +10,7 @@ test('lists newest orders first', () => {
+ test('reports page count', () => {
+   assert.strictEqual(listOrders('c1', 1).pages, 3)
+ })
++
++test('page 1 shows 10 orders', () => {
++  assert.strictEqual(listOrders('c1', 1).items.length, 10)
++})
+diff --git a/test/paginate.test.js b/test/paginate.test.js
+index c6a63ce..cd61806 100644
+--- a/test/paginate.test.js
++++ b/test/paginate.test.js
+@@ -1,6 +1,6 @@
+ const test = require('node:test')
+ const assert = require('node:assert')
+-const { totalPages, chunk } = require('../src/paginate')
++const { getPage, totalPages, chunk } = require('../src/paginate')
+ 
+ test('totalPages rounds up', () => {
+   assert.strictEqual(totalPages(new Array(25), 10), 3)
+@@ -9,3 +9,10 @@ test('totalPages rounds up', () => {
+ test('chunk splits evenly', () => {
+   assert.deepStrictEqual(chunk([1, 2, 3, 4], 2), [[1, 2], [3, 4]])
+ })
++
++test('getPage returns a full page of pageSize items', () => {
++  const items = Array.from({ length: 25 }, (_, i) => i + 1)
++  assert.deepStrictEqual(getPage(items, 1, 10), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
++  assert.deepStrictEqual(getPage(items, 2, 10), [11, 12, 13, 14, 15, 16, 17, 18, 19, 20])
++  assert.deepStrictEqual(getPage(items, 3, 10), [21, 22, 23, 24, 25])
++})

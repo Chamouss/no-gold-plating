@@ -40,5 +40,15 @@ jobs:
           done
           exit $status
 
-      - name: Skills install cleanly with the skills CLI
-        run: npx -y skills@latest add ./ --list
+      - name: Every skill is found by the skills CLI
+        run: |
+          npx -y skills@latest add ./ --list 2>&1 | tee "$RUNNER_TEMP/skills.txt"
+          status=0
+          for d in skills/*/; do
+            name=$(basename "$d")
+            grep -Eq "^[|[:space:]]*${name}[[:space:]]*$" "$RUNNER_TEMP/skills.txt" || { echo "::error::skills CLI did not list ${name}"; status=1; }
+          done
+          exit $status
+
+      - name: Claude Code plugin manifest is valid
+        run: npx -y @anthropic-ai/claude-code plugin validate .
